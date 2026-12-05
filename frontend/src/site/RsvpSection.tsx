@@ -29,7 +29,7 @@ export function RsvpSection(props: SectionProps) {
   const [editing, setEditing] = useState(!responded);
   const [status, setStatus] = useState<Choice | null>(responded ? (guest!.rsvpStatus as Choice) : null);
   const [count, setCount] = useState(guest?.attendingCount ?? 1);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', dietary: guest?.dietary ?? '', message: guest?.rsvpMessage ?? '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: guest?.phone ?? '', companyName: guest?.companyName ?? '', jobTitle: guest?.jobTitle ?? '', dietary: guest?.dietary ?? '', message: guest?.rsvpMessage ?? '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
@@ -52,7 +52,9 @@ export function RsvpSection(props: SectionProps) {
     if (Object.keys(errs).length) return;
     const input: RsvpInput = {
       status: status!,
-      ...(payload.guestToken ? { guestToken: payload.guestToken } : { name: form.name.trim(), email: form.email.trim(), ...(form.phone.trim() ? { phone: form.phone.trim() } : {}) }),
+      ...(payload.guestToken ? { guestToken: payload.guestToken, ...(form.phone.trim() ? { phone: form.phone.trim() } : {}) } : { name: form.name.trim(), email: form.email.trim(), ...(form.phone.trim() ? { phone: form.phone.trim() } : {}) }),
+      companyName: form.companyName.trim() || null,
+      jobTitle: form.jobTitle.trim() || null,
       ...(status === 'ACCEPTED' && rsvp.collectAttendingCount ? { attendingCount: count } : {}),
       ...(rsvp.collectDietary && form.dietary.trim() ? { dietary: form.dietary.trim() } : {}),
       ...(rsvp.collectMessage && form.message.trim() ? { message: form.message.trim() } : {}),
@@ -124,8 +126,14 @@ export function RsvpSection(props: SectionProps) {
                     <div className="grid gap-4 @md:grid-cols-2">
                       <Field label="Your name" error={errors.name}><input className="s-input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="name" /></Field>
                       <Field label="Email" error={errors.email}><input className="s-input" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" /></Field>
+                      <Field label="Phone (optional)"><input className="s-input" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" /></Field>
                     </div>
                   )}
+                  {guest && <Field label="Phone (optional)"><input className="s-input" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} autoComplete="tel" /></Field>}
+                  <div className="grid gap-4 @md:grid-cols-2">
+                    <Field label="Company / organization (optional)"><input className="s-input" value={form.companyName} maxLength={100} onChange={(e) => setForm({ ...form, companyName: e.target.value })} autoComplete="organization" /></Field>
+                    <Field label="Job designation (optional)"><input className="s-input" value={form.jobTitle} maxLength={100} onChange={(e) => setForm({ ...form, jobTitle: e.target.value })} autoComplete="organization-title" /></Field>
+                  </div>
                   <fieldset>
                     <legend className="s-label">Will you attend?</legend>
                     <div className="grid gap-2 @md:grid-cols-3" role="radiogroup">

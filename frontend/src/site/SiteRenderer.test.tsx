@@ -26,6 +26,38 @@ describe('SiteRenderer (reusable invitation website)', () => {
     expect(screen.getByText('With love, Ayesha & Imran')).toBeInTheDocument();
   });
 
+  it('renders Corporate Elegance content and sends its business RSVP details through the guest flow', async () => {
+    const onRsvp = vi.fn().mockResolvedValue(undefined);
+    render(<SiteRenderer onRsvp={onRsvp} payload={makePayload({
+      template: { id: 'corp', name: 'Corporate Elegance', style: 'Premium 3D Corporate Event', category: { slug: 'corporate', name: 'Corporate' } },
+      theme: { ...makePayload().theme, preset: 'corporate-elegance', heroLayout: 'fullbleed', primary: '#C8A96B', background: '#080D18' },
+      sections: [
+        { id: 'hero', type: 'HERO', title: '{{title}}', subtitle: '{{companyName}} presents', body: null, config: { categoryLabel: '{{eventCategory}}', showLogo: true }, style: {} },
+        { id: 'agenda', type: 'SCHEDULE', title: 'The agenda', subtitle: null, body: null, config: {}, style: {} },
+        { id: 'sponsors', type: 'SPONSORS', title: 'Our partners', subtitle: null, body: null, config: {}, style: {} },
+        { id: 'rsvp', type: 'RSVP', title: 'Register', subtitle: null, body: null, config: {}, style: {} },
+      ],
+      values: {
+        title: 'Innovation Forum', companyName: 'Meridian Group', eventCategory: 'LEADERSHIP FORUM', eventDate: new Date(Date.now() + 30 * 864e5).toISOString(), venue: 'Meridian Hall',
+        schedule: [{ time: '09:00 AM', endTime: '09:30 AM', title: 'Opening address', subtitle: 'Alex Morgan', icon: '✦' }],
+        sponsors: [{ title: 'Northstar Partners', subtitle: 'PLATINUM', url: 'https://example.com' }],
+      },
+    })} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Innovation Forum');
+    expect(screen.getByText('LEADERSHIP FORUM')).toBeInTheDocument();
+    expect(screen.getByText('Northstar Partners')).toBeInTheDocument();
+    expect(screen.getByText('09:00 AM – 09:30 AM')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('radio', { name: /joyfully accept/i }));
+    await userEvent.type(screen.getByLabelText('Your name'), 'Jamie Lee');
+    await userEvent.type(screen.getByLabelText('Email'), 'jamie@example.com');
+    await userEvent.type(screen.getByLabelText('Phone (optional)'), '+94 77 123 4567');
+    await userEvent.type(screen.getByLabelText('Company / organization (optional)'), 'Acme Ltd');
+    await userEvent.type(screen.getByLabelText('Job designation (optional)'), 'Director');
+    await userEvent.click(screen.getByRole('button', { name: /send my reply/i }));
+    expect(onRsvp).toHaveBeenCalledWith(expect.objectContaining({ companyName: 'Acme Ltd', jobTitle: 'Director', phone: '+94 77 123 4567' }));
+  });
+
   it('hides sections that have no content (story and gallery are empty here)', () => {
     const { container } = render(<SiteRenderer payload={makePayload()} />);
     expect(container.querySelector('[data-section="STORY"]')).toBeNull();

@@ -7,21 +7,23 @@ import { interpolate, monogram, resolveTheme, themeVars } from './theme';
 import { Opening } from './Opening';
 import {
   ContactSection, CountdownSection, FaqSection, DressCodeSection, EventDetailsSection, FooterSection, GallerySection, GiftsSection, HeroSection, IntroSection,
-  LocationSection, ScheduleSection, SpeakersSection, StorySection, type SectionProps,
+  LocationSection, ScheduleSection, SpeakersSection, SponsorsSection, StorySection, type SectionProps,
 } from './sections';
 import { RsvpSection } from './RsvpSection';
 import { NikahSite } from './nikah/NikahSite';
 import { SeasidePromiseSite } from './seaside-promise/SeasidePromiseSite';
 import { MuslimEngagementSite } from './muslim-engagement/MuslimEngagementSite';
 import { NikkahBloomSite } from './nikkah-bloom/NikkahBloomSite';
+import { BirthdayBashSite } from './birthday-bash/BirthdayBashSite';
+import { ThirumanamSite } from './thirumanam/ThirumanamSite';
 
 const SECTIONS: Record<string, ComponentType<SectionProps>> = {
   HERO: HeroSection, INTRO: IntroSection, COUNTDOWN: CountdownSection, STORY: StorySection, GALLERY: GallerySection,
   EVENT_DETAILS: EventDetailsSection, SCHEDULE: ScheduleSection, SPEAKERS: SpeakersSection, LOCATION: LocationSection,
-  DRESS_CODE: DressCodeSection, GIFTS: GiftsSection, RSVP: RsvpSection, FAQ: FaqSection, CONTACT: ContactSection, FOOTER: FooterSection,
+  DRESS_CODE: DressCodeSection, SPONSORS: SponsorsSection, GIFTS: GiftsSection, RSVP: RsvpSection, FAQ: FaqSection, CONTACT: ContactSection, FOOTER: FooterSection,
 };
-const NAV_TYPES = new Set(['STORY', 'EVENT_DETAILS', 'SCHEDULE', 'SPEAKERS', 'GALLERY', 'LOCATION', 'RSVP']);
-const NAV_LABEL: Record<string, string> = { STORY: 'Story', EVENT_DETAILS: 'Details', SCHEDULE: 'Schedule', SPEAKERS: 'Speakers', GALLERY: 'Gallery', LOCATION: 'Location', RSVP: 'RSVP' };
+const NAV_TYPES = new Set(['STORY', 'EVENT_DETAILS', 'SCHEDULE', 'SPEAKERS', 'GALLERY', 'SPONSORS', 'LOCATION', 'RSVP']);
+const NAV_LABEL: Record<string, string> = { STORY: 'Story', EVENT_DETAILS: 'Details', SCHEDULE: 'Schedule', SPEAKERS: 'Speakers', GALLERY: 'Gallery', SPONSORS: 'Partners', LOCATION: 'Location', RSVP: 'RSVP' };
 
 interface SiteRendererProps {
   payload: SitePayload;
@@ -43,6 +45,8 @@ export function SiteRenderer(props: SiteRendererProps) {
   if (props.payload.theme?.preset === 'seaside-promise') return <SeasidePromiseSite {...props} />;
   if (props.payload.theme?.preset === 'muslim-engagement') return <MuslimEngagementSite {...props} />;
   if (props.payload.theme?.preset === 'nikkah-bloom') return <NikkahBloomSite {...props} />;
+  if (props.payload.theme?.preset === 'birthday-bash') return <BirthdayBashSite {...props} />;
+  if (props.payload.theme?.preset === 'thirumanam') return <ThirumanamSite {...props} />;
   return <StandardSite {...props} />;
 }
 

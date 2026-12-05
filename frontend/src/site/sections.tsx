@@ -5,6 +5,7 @@ import { assetUrl } from '../services/api/domain';
 import type { ListItem, SiteSection } from './types';
 import { Reveal, Tilt, useSite } from './SiteContext';
 import { HeroDecor, Ornament, Particles } from './Decorations';
+import { CorporateStage } from './CorporateStage';
 import { AuraSpotlight, LetterReveal, useCalm, useHeroParallax } from './Effects';
 import { alpha, icsFor, interpolate, longDate, mapsEmbedUrl, mapsSearchUrl, monogram, str, timeOf } from './theme';
 
@@ -80,10 +81,15 @@ export function HeroSection({ section }: SectionProps) {
   const guest = payload.guest?.name;
   const layout = theme.heroLayout;
   const rsvpId = payload.sections.find((s) => s.type === 'RSVP')?.id;
+  const detailsId = payload.sections.find((s) => s.type === 'EVENT_DETAILS')?.id;
+  const premiumCorporate = theme.preset === 'corporate-elegance';
+  const categoryLabel = premiumCorporate ? str(section.config?.categoryLabel) : '';
+  const calm = useCalm();
   const { ref: heroRef, bgY, fgY, fade } = useHeroParallax();
 
   const text = (inverse = false) => (
     <div className={inverse ? 'text-white' : ''}>
+      {categoryLabel && <span className="ce-category-badge">{interpolate(categoryLabel, values)}</span>}
       {logo && <img src={logo} alt="" className="mx-auto mb-6 h-14 w-auto object-contain" />}
       {guest && <p className="mb-3 text-sm italic opacity-80">Dear {guest}, you are invited</p>}
       {subtitle && <p className="s-eyebrow mb-5" style={inverse ? { color: '#fff' } : undefined}>{subtitle}</p>}
@@ -96,9 +102,10 @@ export function HeroSection({ section }: SectionProps) {
           {str(values.venue) && <p className="s-eyebrow" style={inverse ? { color: 'rgb(255 255 255 / 0.85)' } : undefined}>{timeOf(date)} · {str(values.venue)}</p>}
         </div>
       )}
-      {rsvpId && payload.rsvp.open && (
-        <a href={`#s-${rsvpId}`} className="s-btn mt-9">RSVP</a>
-      )}
+      <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        {rsvpId && payload.rsvp.open && <a href={`#s-${rsvpId}`} className="s-btn">{premiumCorporate ? 'Reserve your place' : 'RSVP'}</a>}
+        {premiumCorporate && detailsId && <a href={`#s-${detailsId}`} className="ce-explore-link">Explore event <span aria-hidden="true">↓</span></a>}
+      </div>
     </div>
   );
 
@@ -114,6 +121,7 @@ export function HeroSection({ section }: SectionProps) {
       <AuraSpotlight sectionRef={heroRef} id={`s-${section.id}`} className="relative flex min-h-[92vh] items-center justify-center overflow-hidden px-6 text-center">
         <motion.div className="absolute -inset-y-[15%] inset-x-0" style={{ y: bgY, ...(cover ? { backgroundImage: `url(${cover})`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: `radial-gradient(120% 90% at 20% 10%, ${alpha(theme.accent, 0.55)}, transparent 60%), radial-gradient(100% 80% at 90% 90%, ${alpha(theme.primary, 0.9)}, ${theme.primary})` }) }} />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.55))' }} />
+        {premiumCorporate && <CorporateStage calm={calm} />}
         <div className="s-layer-back absolute inset-0"><Particles theme={theme} /><HeroDecor theme={theme} /></div>
         <motion.div className="relative z-10" style={{ y: fgY, opacity: fade }}>
           <div className="s-layer-front"><Reveal kind="zoom" className="py-24">{text(true)}</Reveal></div>
@@ -238,14 +246,23 @@ export function CountdownSection(props: SectionProps) {
 // ====================================================================== TEXTS
 
 export function IntroSection(props: SectionProps) {
-  const { values } = useSite();
+  const { values, theme } = useSite();
   const text = str(values.message) || interpolate(props.section.body, values);
-  if (!text) return null;
+  const company = theme.preset === 'corporate-elegance' ? str(values.companyIntroduction) : '';
+  const objectives = theme.preset === 'corporate-elegance' ? str(values.objectives) : '';
+  const highlights = theme.preset === 'corporate-elegance' ? list(values.highlights) : [];
+  if (!text && !company && !objectives && !highlights.length) return null;
   return (
     <Shell {...props}>
-      <Reveal kind={(props.section.style?.animation as string) || 'fade'}>
+      {company && <p className="s-eyebrow mb-5">{str(values.companyName)}</p>}
+      {text && <Reveal kind={(props.section.style?.animation as string) || 'fade'}>
         <p className="mx-auto max-w-2xl whitespace-pre-line text-lg leading-relaxed @md:text-xl" style={{ fontFamily: 'var(--s-heading)', color: 'var(--s-text)' }}>{text}</p>
-      </Reveal>
+      </Reveal>}
+      {(company || objectives) && <div className="mx-auto mt-8 grid max-w-4xl gap-4 text-left @2xl:grid-cols-2">
+        {company && <Reveal kind="rise"><div className="s-card h-full p-6 @md:p-8"><p className="s-eyebrow mb-3">About the host</p><p className="s-body whitespace-pre-line">{company}</p></div></Reveal>}
+        {objectives && <Reveal kind="rise" delay={0.08}><div className="s-card h-full p-6 @md:p-8"><p className="s-eyebrow mb-3">Why we are gathering</p><p className="s-body whitespace-pre-line">{objectives}</p></div></Reveal>}
+      </div>}
+      {highlights.length > 0 && <ul className="mx-auto mt-6 grid max-w-5xl gap-3 text-left @2xl:grid-cols-3">{highlights.map((item, i) => <Reveal as="li" key={i} delay={i * 0.05} className="s-card h-full px-5 py-5"><span className="s-eyebrow">0{i + 1}</span><p className="s-heading mt-2 text-lg">{item.title}</p>{item.description && <p className="s-muted mt-2 text-sm">{item.description}</p>}</Reveal>)}</ul>}
     </Shell>
   );
 }
@@ -297,7 +314,7 @@ export function GiftsSection(props: SectionProps) {
 // ==================================================================== GALLERY
 
 export function GallerySection(props: SectionProps) {
-  const { values } = useSite();
+  const { values, theme } = useSite();
   const pics = images(values.gallery).map((p) => assetUrl(p)!).filter(Boolean);
   const [open, setOpen] = useState<number | null>(null);
   useEffect(() => {
@@ -311,14 +328,14 @@ export function GallerySection(props: SectionProps) {
     return () => document.removeEventListener('keydown', onKey);
   }, [open, pics.length]);
   const canAdd = useCanAdd('gallery');
-  if (!pics.length && !canAdd) return null;
+  if (!pics.length && !canAdd && theme.preset !== 'corporate-elegance') return null;
   if (!pics.length) {
     return (
       <Shell {...props}>
         <div className="grid grid-cols-2 gap-3 @2xl:grid-cols-3 @2xl:gap-4">
-          {[0, 1, 2].map((i) => (
+          {[0, 1, 2].map((i) => canAdd ? (
             <EmptyPhotoFrame key={i} field="gallery" label="Add photos" className={`aspect-[3/4] ${i === 2 ? 'col-span-2 @2xl:col-span-1' : ''}`} style={{ borderRadius: 'var(--s-radius)' }} />
-          ))}
+          ) : <div key={i} className={`ce-gallery-placeholder aspect-[3/4] ${i === 2 ? 'col-span-2 @2xl:col-span-1' : ''}`}><span>EVENT MOMENT · 0{i + 1}</span></div>)}
         </div>
       </Shell>
     );
@@ -416,8 +433,10 @@ export function ScheduleSection(props: SectionProps) {
             <span className={`absolute left-[11px] top-5 h-[17px] w-[17px] rounded-full ${i % 2 ? '@2xl:-left-[8.5px]' : '@2xl:left-auto @2xl:-right-[8.5px]'}`} style={{ background: theme.background, border: `3px solid ${theme.accent}` }} aria-hidden="true" />
             <Tilt max={10}>
               <div className="s-card px-5 py-4">
-                {item.time && <p className="s-eyebrow mb-1">{item.time}</p>}
+                {(item.time || item.endTime) && <p className="s-eyebrow mb-1">{[item.time, item.endTime].filter(Boolean).join(' – ')}</p>}
+                {(item.image || item.icon) && <div className="mb-3 flex items-center gap-3">{item.image && <img src={assetUrl(item.image)} alt="" loading="lazy" className="h-11 w-11 rounded-lg object-cover" />}{item.icon && <span className="flex h-10 w-10 items-center justify-center rounded-xl text-lg" style={{ background: 'color-mix(in srgb, var(--s-accent) 14%, transparent)', color: 'var(--s-accent)' }}>{item.icon}</span>}</div>}
                 {item.title && <p className="s-heading s-pop-sm text-xl">{item.title}</p>}
+                {item.subtitle && <p className="s-eyebrow mt-1 text-[0.62rem]">{item.subtitle}</p>}
                 {item.description && <p className="s-muted mt-1 text-sm leading-relaxed">{item.description}</p>}
               </div>
             </Tilt>
@@ -447,6 +466,7 @@ export function SpeakersSection(props: SectionProps) {
                 <p className="s-heading text-xl">{s.title}</p>
                 {s.subtitle && <p className="s-eyebrow mt-1 text-[0.62rem]">{s.subtitle}</p>}
                 {s.description && <p className="s-muted mt-3 text-sm leading-relaxed">{s.description}</p>}
+                {s.url && <a href={s.url} target="_blank" rel="noopener noreferrer" className="s-eyebrow mt-4 underline underline-offset-4">Professional profile</a>}
               </div>
             </Tilt>
           </Reveal>
@@ -456,11 +476,35 @@ export function SpeakersSection(props: SectionProps) {
   );
 }
 
+export function SponsorsSection(props: SectionProps) {
+  const { values } = useSite();
+  const sponsors = list(values.sponsors);
+  if (!sponsors.length) return null;
+  return <Shell {...props}>
+    <div className="grid gap-4 @2xl:grid-cols-3">
+      {sponsors.map((sponsor, i) => <Reveal key={i} delay={i * 0.06}>
+        <Tilt className="h-full" max={8}>
+          <div className="s-card flex h-full min-h-48 flex-col items-center justify-center px-6 py-8 text-center">
+            {sponsor.image ? <img src={assetUrl(sponsor.image)} alt={`${sponsor.title ?? 'Sponsor'} logo`} loading="lazy" className="mb-4 h-14 max-w-40 object-contain" /> : <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border text-xl font-semibold" style={{ borderColor: 'var(--s-line)', color: 'var(--s-accent)' }}>{(sponsor.title ?? '✦').slice(0, 1).toUpperCase()}</span>}
+            {sponsor.subtitle && <p className="s-eyebrow mb-2 text-[0.62rem]">{sponsor.subtitle}</p>}
+            <p className="s-heading text-lg">{sponsor.title}</p>
+            {sponsor.description && <p className="s-muted mt-2 text-sm">{sponsor.description}</p>}
+            {sponsor.url && <a href={sponsor.url} target="_blank" rel="noopener noreferrer" className="s-eyebrow mt-4 underline underline-offset-4">Visit partner</a>}
+          </div>
+        </Tilt>
+      </Reveal>)}
+    </div>
+  </Shell>;
+}
+
 export function LocationSection(props: SectionProps) {
-  const { values, payload } = useSite();
+  const { values, payload, theme } = useSite();
   const venue = str(values.venue);
   const address = str(values.venueAddress);
   const mapUrl = str(values.mapUrl);
+  const parking = str(values.parkingInfo);
+  const venueImage = assetUrl(str(values.venueImage) || null);
+  const canAddVenueImage = useCanAdd('venueImage');
   if (!venue && !address) return null;
   const query = [venue, address].filter(Boolean).join(', ');
   const showMap = props.section.config?.showMap !== false && payload.mode !== 'template';
@@ -473,6 +517,9 @@ export function LocationSection(props: SectionProps) {
               <p className="s-eyebrow mb-2">Venue</p>
               <p className="s-heading s-pop-sm text-2xl">{venue}</p>
               {address && <p className="s-muted mt-2 whitespace-pre-line">{address}</p>}
+              {parking && <p className="s-muted mt-4 border-t pt-4 text-sm" style={{ borderColor: 'var(--s-line)' }}><strong className="s-eyebrow mr-2 text-[0.62rem]">PARKING</strong>{parking}</p>}
+              {venueImage && <img src={venueImage} alt={`Venue: ${venue}`} loading="lazy" className="mt-5 max-h-44 w-full rounded-xl object-cover" />}
+              {!venueImage && theme.preset === 'corporate-elegance' && canAddVenueImage && <EmptyPhotoFrame field="venueImage" label="Add venue photo" className="mt-5 aspect-[16/7] rounded-xl" />}
               <div className="s-pop-sm mt-6 flex flex-wrap gap-3">
                 <a className="s-btn" href={mapUrl || mapsSearchUrl(query)} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
               </div>
@@ -537,11 +584,12 @@ export function FaqSection(props: SectionProps) {
 }
 
 export function ContactSection(props: SectionProps) {
-  const { values } = useSite();
+  const { values, theme } = useSite();
   const name = str(values.contactName);
   const phone = str(values.contactPhone);
   const email = str(values.contactEmail);
-  if (!name && !phone && !email) return null;
+  const socialLinks = theme.preset === 'corporate-elegance' ? list(values.socialLinks) : [];
+  if (!name && !phone && !email && !socialLinks.length) return null;
   return (
     <Shell {...props}>
       <Reveal kind="rise" className="mx-auto max-w-lg">
@@ -552,6 +600,7 @@ export function ContactSection(props: SectionProps) {
               {phone && <a className="s-btn-ghost" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>☎ {phone}</a>}
               {email && <a className="s-btn-ghost" href={`mailto:${email}`}>✉ {email}</a>}
             </div>
+            {socialLinks.length > 0 && <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2">{socialLinks.filter((item) => item.title && item.url).map((item, i) => <a key={i} className="s-eyebrow text-[0.62rem] underline underline-offset-4" href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>)}</div>}
           </div>
         </Tilt>
       </Reveal>
@@ -562,12 +611,17 @@ export function ContactSection(props: SectionProps) {
 export function FooterSection({ section }: SectionProps) {
   const { values, theme } = useSite();
   const text = interpolate(section.body, values) || str(values.hostNames);
+  const corporate = theme.preset === 'corporate-elegance';
+  const logo = corporate ? assetUrl(str(values.companyLogo) || null) : null;
+  const date = str(values.eventDate);
+  const venue = str(values.venue);
   return (
     <footer className="relative overflow-hidden px-6 py-16 text-center" style={{ background: theme.primary, color: theme.background }}>
       <Particles theme={theme} density={0.5} />
-      <p className="s-spin-hover relative mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-xl" style={{ border: `1px solid ${alpha(theme.background, 0.5)}`, fontFamily: 'var(--s-heading)' }}>{monogram(values)}</p>
+      {logo ? <img src={logo} alt={`${str(values.companyName)} logo`} className="relative mx-auto mb-5 max-h-14 max-w-40 object-contain" /> : <p className="s-spin-hover relative mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full text-xl" style={{ border: `1px solid ${alpha(theme.background, 0.5)}`, fontFamily: 'var(--s-heading)' }}>{monogram(values)}</p>}
       {text && <p className="relative text-[calc(1.4rem*var(--s-heading-scale))]" style={{ fontFamily: 'var(--s-heading)' }}>{text}</p>}
-      <p className="relative mt-8 text-[11px] uppercase tracking-[0.3em] opacity-60">Made with InviteAura</p>
+      {corporate && <p className="relative mt-3 text-sm opacity-75">{[date && longDate(date), venue].filter(Boolean).join(' · ')}</p>}
+      <p className="relative mt-8 text-[11px] uppercase tracking-[0.3em] opacity-60">Powered by InviteAura</p>
     </footer>
   );
 }

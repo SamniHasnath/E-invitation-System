@@ -11,7 +11,7 @@ export const ANIMATION_LEVELS = ['none', 'subtle', 'rich'] as const;
 export const RADII = ['none', 'soft', 'round'] as const;
 export const PRESETS = [
   'classic', 'floral', 'royal', 'minimal', 'luxury', 'modern', 'beach', 'romantic', 'traditional',
-  'kids', 'neon', 'party', 'silver', 'golden', 'corporate', 'tech', 'gala', 'nikah', 'seaside-promise', 'muslim-engagement', 'nikkah-bloom',
+  'kids', 'neon', 'party', 'silver', 'golden', 'corporate', 'corporate-elegance', 'tech', 'gala', 'nikah', 'seaside-promise', 'muslim-engagement', 'nikkah-bloom', 'birthday-bash', 'thirumanam',
 ] as const;
 
 export interface SiteTheme {
@@ -50,12 +50,17 @@ export interface SiteSection {
 
 export interface SiteGuest {
   name: string;
+  phone?: string | null;
+  companyName?: string | null;
+  jobTitle?: string | null;
   partySize: number;
   rsvpStatus: 'PENDING' | 'ACCEPTED' | 'DECLINED' | 'MAYBE';
   attendingCount: number | null;
   dietary: string | null;
   rsvpMessage: string | null;
   respondedAt: string | null;
+  /** Seating shown on the guest's personal invitation */
+  tableNumber?: string | null;
 }
 
 /** The single render payload produced by the backend (site-render.ts). */
@@ -82,9 +87,11 @@ export interface RsvpInput {
   name?: string;
   email?: string;
   phone?: string;
+  companyName?: string | null;
+  jobTitle?: string | null;
   attendingCount?: number;
   dietary?: string;
   message?: string;
 }
 
-export interface ListItem { time?: string; title?: string; subtitle?: string; description?: string; image?: string }
+export interface ListItem { time?: string; endTime?: string; title?: string; subtitle?: string; description?: string; image?: string; url?: string; icon?: string }
