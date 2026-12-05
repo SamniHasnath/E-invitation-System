@@ -18,6 +18,12 @@ export class CreateGuestDto {
   @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(30)
   phone?: string | null;
 
+  @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(100)
+  companyName?: string | null;
+
+  @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(100)
+  jobTitle?: string | null;
+
   @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(60)
   groupName?: string | null;
 
@@ -26,6 +32,10 @@ export class CreateGuestDto {
 
   @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(300)
   notes?: string | null;
+
+  /** Shown to the guest on their personal invitation */
+  @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(20)
+  tableNumber?: string | null;
 }
 
 /** Hosts can also record replies they received by phone / in person. */

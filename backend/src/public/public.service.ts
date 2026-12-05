@@ -10,8 +10,9 @@ import { rsvpWindow } from '../site/site-render';
 import { RsvpDto } from './rsvp.dto';
 
 const guestView = (g: Guest) => ({
-  name: g.name, partySize: g.partySize, rsvpStatus: g.rsvpStatus, attendingCount: g.attendingCount,
-  dietary: g.dietary, rsvpMessage: g.rsvpMessage, respondedAt: g.respondedAt,
+  name: g.name, phone: g.phone, partySize: g.partySize, rsvpStatus: g.rsvpStatus, attendingCount: g.attendingCount,
+  dietary: g.dietary, rsvpMessage: g.rsvpMessage, respondedAt: g.respondedAt, tableNumber: g.tableNumber,
+  companyName: g.companyName, jobTitle: g.jobTitle,
 });
 
 /**
@@ -78,7 +79,7 @@ export class PublicService {
       }
       guest = await this.prisma.guest.create({
         data: {
-          eventId: inv.eventId, name: dto.name!, email: dto.email!, phone: dto.phone ?? null, groupName: 'Open RSVP',
+          eventId: inv.eventId, name: dto.name!, email: dto.email!, phone: dto.phone ?? null, companyName: dto.companyName ?? null, jobTitle: dto.jobTitle ?? null, groupName: 'Open RSVP',
           partySize: s.collectAttendingCount ? Math.min(Math.max(dto.attendingCount ?? 1, 1), s.maxPartySize) : 1,
           source: RsvpSource.OPEN_RSVP, invitationOpenedAt: new Date(),
         },
@@ -108,7 +109,7 @@ export class PublicService {
     const [updated] = await this.prisma.$transaction([
       this.prisma.guest.update({
         where: { id: guest.id },
-        data: { rsvpStatus: status, attendingCount, dietary, rsvpMessage: message, respondedAt: now, invitationOpenedAt: guest.invitationOpenedAt ?? now },
+        data: { rsvpStatus: status, attendingCount, dietary, rsvpMessage: message, phone: dto.phone !== undefined ? dto.phone : guest.phone, companyName: dto.companyName !== undefined ? dto.companyName : guest.companyName, jobTitle: dto.jobTitle !== undefined ? dto.jobTitle : guest.jobTitle, respondedAt: now, invitationOpenedAt: guest.invitationOpenedAt ?? now },
       }),
       this.prisma.rsvpResponse.create({ data: { eventId: inv.eventId, guestId: guest.id, status, attendingCount, dietary, message, source } }),
     ] as [Prisma.Prisma__GuestClient<Guest>, Prisma.PrismaPromise<unknown>]);

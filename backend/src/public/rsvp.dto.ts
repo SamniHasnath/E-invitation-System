@@ -23,6 +23,12 @@ export class RsvpDto {
   @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(30)
   phone?: string | null;
 
+  @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(100)
+  companyName?: string | null;
+
+  @IsOptional() @Transform(strOrNull) @IsString() @MaxLength(100)
+  jobTitle?: string | null;
+
   /** Required when accepting (if the host collects it); capped at the guest's party size. */
   @IsOptional() @IsInt({ message: 'Tell us how many people are coming' }) @Min(1) @Max(20)
   attendingCount?: number;
