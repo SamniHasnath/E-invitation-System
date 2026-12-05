@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.local
+# every env file except the committed templates (.env.backup, .env.test hold real secrets)
+.env.*
+!.env.example
+uploads/
+*.tsbuildinfo
+coverage/
+.DS_Store
