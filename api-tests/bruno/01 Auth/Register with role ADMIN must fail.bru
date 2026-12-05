@@ -1,0 +1,28 @@
+meta {
+  name: Register with role ADMIN (must fail)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Mallory",
+    "email": "mallory@example.com",
+    "password": "{{password}}",
+    "confirmPassword": "{{password}}",
+    "acceptTerms": true,
+    "role": "ADMIN"
+  }
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(400);
+  });
+}

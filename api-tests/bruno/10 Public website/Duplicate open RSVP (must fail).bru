@@ -1,0 +1,25 @@
+meta {
+  name: Duplicate open RSVP (must fail)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/public/invites/{{slug}}/rsvp
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Someone",
+    "email": "ravi@example.com",
+    "status": "DECLINED"
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(409);
+  });
+}

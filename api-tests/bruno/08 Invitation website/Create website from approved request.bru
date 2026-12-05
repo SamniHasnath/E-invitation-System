@@ -1,0 +1,32 @@
+meta {
+  name: Create website from approved request
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/invitations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "requestId": "{{requestId}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) { bru.setEnvVar('invitationId', res.body.id); bru.setEnvVar('slug', res.body.slug); bru.setEnvVar('eventId', res.body.event.id); }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.values.brideName).to.equal('Ayesha');
+  });
+}

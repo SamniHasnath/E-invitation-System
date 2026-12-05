@@ -1,0 +1,21 @@
+meta {
+  name: Media library
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/admin/media
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Logout all devices
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/auth/logout-all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(200);
+  });
+}

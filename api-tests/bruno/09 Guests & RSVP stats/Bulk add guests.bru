@@ -1,0 +1,37 @@
+meta {
+  name: Bulk add guests
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}/guests/bulk
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "guests": [
+      {
+        "name": "Kasun Jayasinghe",
+        "groupName": "Friends"
+      },
+      {
+        "name": "Ishara Wickrama",
+        "partySize": 3,
+        "groupName": "Friends"
+      }
+    ]
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(201);
+  });
+}

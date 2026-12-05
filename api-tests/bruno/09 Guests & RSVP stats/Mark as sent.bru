@@ -1,0 +1,31 @@
+meta {
+  name: Mark as sent
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}/guests/mark-sent
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "guestIds": [
+      "{{guestId}}"
+    ],
+    "sent": true
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.updated).to.equal(1);
+  });
+}

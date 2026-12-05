@@ -1,0 +1,21 @@
+meta {
+  name: RSVP stats
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/events/{{eventId}}/rsvp-stats
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+}

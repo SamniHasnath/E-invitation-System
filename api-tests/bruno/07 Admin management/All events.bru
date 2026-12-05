@@ -1,0 +1,21 @@
+meta {
+  name: All events
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/admin/events?page=1&pageSize=20
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(200);
+  });
+}

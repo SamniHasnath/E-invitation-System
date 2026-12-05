@@ -1,0 +1,22 @@
+meta {
+  name: Publish website
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/invitations/{{invitationId}}/publish
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.status).to.equal('PUBLISHED');
+  });
+}

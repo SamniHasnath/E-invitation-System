@@ -1,0 +1,27 @@
+meta {
+  name: Create website before approval (must fail)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/invitations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "requestId": "{{requestId}}"
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(409);
+  });
+}

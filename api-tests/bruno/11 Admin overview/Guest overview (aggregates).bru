@@ -1,0 +1,21 @@
+meta {
+  name: Guest overview (aggregates)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/admin/guests
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+}

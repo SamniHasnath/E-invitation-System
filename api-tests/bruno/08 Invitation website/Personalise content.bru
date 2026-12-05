@@ -1,0 +1,46 @@
+meta {
+  name: Personalise content
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{baseUrl}}/invitations/{{invitationId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "values": {
+      "story": "We met in a bookshop.",
+      "schedule": [
+        {
+          "time": "4:00 PM",
+          "title": "Ceremony"
+        },
+        {
+          "time": "7:00 PM",
+          "title": "Reception"
+        }
+      ],
+      "rsvpDeadline": "2027-02-20T23:00:00.000Z"
+    },
+    "theme": {
+      "primary": "#7A1F2E"
+    },
+    "settings": {
+      "allowOpenRsvp": true
+    }
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+}

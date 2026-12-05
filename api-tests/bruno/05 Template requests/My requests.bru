@@ -1,0 +1,22 @@
+meta {
+  name: My requests
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/template-requests
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.length).to.be.above(0);
+  });
+}

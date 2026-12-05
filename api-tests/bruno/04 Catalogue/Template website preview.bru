@@ -1,0 +1,23 @@
+meta {
+  name: Template website preview
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/templates/{{templateId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.preview.mode).to.equal('template');
+    expect(res.body.preview.sections.length).to.be.above(5);
+  });
+}

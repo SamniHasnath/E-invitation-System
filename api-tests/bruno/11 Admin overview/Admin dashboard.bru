@@ -1,0 +1,22 @@
+meta {
+  name: Admin dashboard
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/dashboard
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.stats.invitations.active).to.be.above(0);
+  });
+}

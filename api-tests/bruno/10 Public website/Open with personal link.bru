@@ -1,0 +1,18 @@
+meta {
+  name: Open with personal link
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/public/invites/{{slug}}?g={{inviteToken}}
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.guest.name).to.equal('Dilani Fernando');
+  });
+}

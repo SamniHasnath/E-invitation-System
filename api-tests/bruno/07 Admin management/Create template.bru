@@ -1,0 +1,32 @@
+meta {
+  name: Create template
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/admin/templates
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "Silver Anniversary Classic",
+    "categoryId": "{{categoryId}}",
+    "style": "Silver Anniversary",
+    "theme": { "preset": "silver", "primary": "#4A5568", "accent": "#A0AEC0", "decoration": "stars" },
+    "withStarterSections": true
+  }
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(201);
+  expect(res.body.status).to.equal('DRAFT');
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: RSVP analytics
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/admin/analytics
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+}

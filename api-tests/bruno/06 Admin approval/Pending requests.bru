@@ -1,0 +1,22 @@
+meta {
+  name: Pending requests
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/template-requests?status=PENDING
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.counts.PENDING).to.be.above(0);
+  });
+}

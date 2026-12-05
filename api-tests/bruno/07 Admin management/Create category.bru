@@ -1,0 +1,32 @@
+meta {
+  name: Create category
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/admin/categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name": "Anniversary",
+    "description": "Milestone anniversaries"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setEnvVar('categoryId', res.body.id);
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(201);
+  });
+}

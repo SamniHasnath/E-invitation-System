@@ -1,0 +1,24 @@
+meta {
+  name: Tampered token (must fail)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/public/invites/{{slug}}/rsvp
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "guestToken": "00000000-0000-4000-8000-000000000000.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "status": "DECLINED"
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(404);
+  });
+}

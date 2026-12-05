@@ -1,0 +1,17 @@
+meta {
+  name: Unknown invitation (404)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/public/invites/does-not-exist
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(404);
+  });
+}

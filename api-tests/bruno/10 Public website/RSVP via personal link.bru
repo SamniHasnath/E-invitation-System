@@ -1,0 +1,27 @@
+meta {
+  name: RSVP via personal link
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/public/invites/{{slug}}/rsvp
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "guestToken": "{{inviteToken}}",
+    "status": "ACCEPTED",
+    "attendingCount": 2,
+    "message": "Congratulations!"
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.guest.rsvpStatus).to.equal('ACCEPTED');
+  });
+}

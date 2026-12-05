@@ -1,0 +1,27 @@
+meta {
+  name: Internal note
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/admin/template-requests/{{requestId}}/notes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "message": "Checked availability — fine."
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(201);
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Update settings
+  type: http
+  seq: 9
+}
+
+put {
+  url: {{baseUrl}}/admin/settings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "allowRegistration": true,
+    "maxGuestsPerEvent": 500
+  }
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(200);
+  });
+}

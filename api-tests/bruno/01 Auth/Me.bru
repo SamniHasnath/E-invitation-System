@@ -1,0 +1,21 @@
+meta {
+  name: Me
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(200);
+  });
+}

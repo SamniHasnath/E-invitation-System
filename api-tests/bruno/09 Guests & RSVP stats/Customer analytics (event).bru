@@ -1,0 +1,22 @@
+meta {
+  name: Customer analytics (event)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/customer/analytics?eventId={{eventId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.trend.length).to.equal(30);
+  });
+}

@@ -1,0 +1,35 @@
+meta {
+  name: Add guest
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/events/{{eventId}}/guests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "name": "Dilani Fernando",
+    "email": "dilani@example.com",
+    "partySize": 2,
+    "groupName": "Bride's family"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) { bru.setEnvVar('guestId', res.body.id); bru.setEnvVar('inviteToken', decodeURIComponent(res.body.inviteUrl.split('?g=')[1])); }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.invitationStatus).to.equal('NOT_SENT');
+  });
+}

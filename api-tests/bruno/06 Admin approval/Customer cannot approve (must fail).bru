@@ -1,0 +1,27 @@
+meta {
+  name: Customer cannot approve (must fail)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/admin/template-requests/{{requestId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "status": "APPROVED"
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(403);
+  });
+}

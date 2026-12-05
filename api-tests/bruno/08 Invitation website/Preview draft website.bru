@@ -1,0 +1,22 @@
+meta {
+  name: Preview draft website
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/invitations/{{invitationId}}/preview
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.mode).to.equal('preview');
+  });
+}

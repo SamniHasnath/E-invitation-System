@@ -1,0 +1,27 @@
+meta {
+  name: Enable customer
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/admin/customers/{{customerId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "isActive": true
+  }
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(200);
+  });
+}

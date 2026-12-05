@@ -1,0 +1,27 @@
+meta {
+  name: Ask for info without a note (must fail)
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/admin/template-requests/{{requestId}}/status
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "status": "NEEDS_INFORMATION"
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(400);
+  });
+}

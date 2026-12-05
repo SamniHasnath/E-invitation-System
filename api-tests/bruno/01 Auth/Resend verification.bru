@@ -1,0 +1,23 @@
+meta {
+  name: Resend verification
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/resend-verification
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{customerEmail}}"
+  }
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(200);
+  });
+}

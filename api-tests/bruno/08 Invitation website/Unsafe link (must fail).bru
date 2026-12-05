@@ -1,0 +1,29 @@
+meta {
+  name: Unsafe link (must fail)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/invitations/{{invitationId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "values": {
+      "mapUrl": "javascript:alert(1)"
+    }
+  }
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(400);
+  });
+}

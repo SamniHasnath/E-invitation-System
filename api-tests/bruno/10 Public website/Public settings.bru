@@ -1,0 +1,17 @@
+meta {
+  name: Public settings
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/public/settings
+  body: none
+  auth: none
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Logout
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/auth/logout
+  body: none
+  auth: none
+}
+
+headers {
+  X-Requested-With: XMLHttpRequest
+}
+
+script:post-response {
+  bru.setEnvVar('accessToken', '');
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(200);
+  });
+}

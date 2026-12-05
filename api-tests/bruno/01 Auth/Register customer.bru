@@ -1,0 +1,28 @@
+meta {
+  name: Register customer
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Amara Perera",
+    "email": "{{customerEmail}}",
+    "password": "{{password}}",
+    "confirmPassword": "{{password}}",
+    "acceptTerms": true
+  }
+}
+
+tests {
+  test('status', function () {
+  expect(res.status).to.equal(201);
+  expect(res.body.user.role).to.equal('CUSTOMER');
+  });
+}

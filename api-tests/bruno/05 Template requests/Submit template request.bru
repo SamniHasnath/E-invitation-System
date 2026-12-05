@@ -1,0 +1,43 @@
+meta {
+  name: Submit template request
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/template-requests
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{customerToken}}
+}
+
+body:json {
+  {
+    "templateId": "{{templateId}}",
+    "eventTitle": "Ayesha & Imran's Wedding",
+    "eventDate": "2027-03-20T16:00:00.000Z",
+    "venue": "Grand Palace",
+    "venueAddress": "42 Galle Road, Colombo",
+    "guestEstimate": 150,
+    "contactPhone": "+94 77 123 4567",
+    "specialRequirements": "Gold accents please",
+    "details": {
+      "brideName": "Ayesha",
+      "groomName": "Imran"
+    }
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setEnvVar('requestId', res.body.id);
+}
+
+tests {
+  test('status', function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.status).to.equal('PENDING');
+  });
+}
