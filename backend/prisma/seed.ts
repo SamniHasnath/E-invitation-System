@@ -9,6 +9,7 @@
  *   starter website structure of their category.
  * - Admin credentials come only from environment variables (nothing hard-coded),
  *   must satisfy the password policy, and an existing CUSTOMER is never promoted.
+ * - SEED_DEMO_ACCOUNTS=true also creates a demo admin + demo customer (see below).
  */
 import { config } from 'dotenv';
 config({ quiet: true });
@@ -36,6 +37,8 @@ type Seed = {
   theme: Partial<SiteTheme>;
   settings?: { customer?: Partial<{ colors: boolean; fonts: boolean; sections: boolean }>; rsvp?: Record<string, unknown> };
   disable?: string[];
+  /** Sample content for this template's previews, over its kit's sample */
+  sample?: Record<string, unknown>;
 };
 
 const TEMPLATES: Seed[] = [
@@ -44,6 +47,10 @@ const TEMPLATES: Seed[] = [
     description: 'Sheer curtains part on a dusk mosque skyline; an ivory arch card with blush roses rises in 3D, brass lanterns swing and petals drift.',
     theme: { preset: 'nikkah-bloom', primary: '#B4687A', accent: '#C29A4B', background: '#FBF6EE', surface: '#FFFDF8', text: '#5A4434', headingFont: 'Great Vibes', bodyFont: 'Cormorant Garamond', decoration: 'florals', heroLayout: 'arch', opening: 'curtain', animation: 'rich', radius: 'soft', effects3d: true },
     settings: { customer: { colors: false, fonts: false }, rsvp: { collectDietary: true, maxPartySize: 10 } } },
+  { slug: 'thirumanam', name: 'Thirumanam', category: 'wedding', style: 'Tamil Hindu Wedding · 3D',
+    description: 'Ivory and gold: an envelope with a “உ” seal opens on a temple arch, swaying toran, Ganesha and brass lamps, with Muhurtham and reception cards.',
+    theme: { preset: 'thirumanam', primary: '#8E2A1C', accent: '#B8862B', background: '#FBF6EA', surface: '#FFFDF6', text: '#3B2A1A', headingFont: 'Cinzel', bodyFont: 'Cormorant Garamond', decoration: 'gold-frame', heroLayout: 'arch', opening: 'envelope', animation: 'rich', radius: 'soft', effects3d: true },
+    settings: { customer: { colors: false, fonts: false }, rsvp: { allowOpenRsvp: false, collectAttendingCount: true, collectMessage: true, collectDietary: true, maxPartySize: 6 } } },
   { slug: 'seaside-promise', name: 'Seaside Promise', category: 'wedding', style: 'Luxury 3D Beach Wedding',
     description: 'A 3D sunset beach with rolling waves, a floral arch and lanterns, opened from an ivory envelope with a gold wax seal.',
     theme: { preset: 'seaside-promise', primary: '#0E4A55', accent: '#D4AF6A', background: '#FBF7F0', surface: '#FFFFFF', text: '#1F3B40', headingFont: 'Great Vibes', bodyFont: 'Montserrat', decoration: 'waves', heroLayout: 'fullbleed', opening: 'envelope', animation: 'rich', radius: 'soft', effects3d: true },
@@ -60,22 +67,24 @@ const TEMPLATES: Seed[] = [
     theme: { preset: 'romantic', primary: '#8E2F45', accent: '#E7A1B0', background: '#FFF5F6', surface: '#FFFFFF', text: '#4D2630', headingFont: 'Great Vibes', bodyFont: 'Lora', decoration: 'hearts', heroLayout: 'arch', opening: 'envelope', animation: 'rich' } },
 
   // ----------------------------------------------------------------- birthday
-  { slug: 'party-pop', name: 'Party Pop', category: 'birthday', style: 'Kids Birthday',
-    description: 'Bouncy balloons, bold colours and a curtain reveal kids love.',
-    theme: { preset: 'kids', primary: '#3D2C8D', accent: '#FF6B6B', background: '#FFF9E6', surface: '#FFFFFF', text: '#2D2A4A', headingFont: 'Fredoka', bodyFont: 'Nunito', decoration: 'balloons', heroLayout: 'centered', opening: 'curtain', animation: 'rich', radius: 'round' },
-    settings: { customer: { fonts: true }, rsvp: { collectDietary: true } } },
-  { slug: 'neon-twenty-one', name: 'Neon Twenty-One', category: 'birthday', style: '21st Birthday',
-    description: 'Neon glow on deep night, made for a milestone party.',
-    theme: { preset: 'neon', darkMode: true, primary: '#FF3EA5', accent: '#00E5FF', background: '#0B0B1A', surface: '#15152B', text: '#F1F1FF', headingFont: 'Space Grotesk', bodyFont: 'Poppins', decoration: 'stars', heroLayout: 'split', opening: 'fade', animation: 'rich', effects3d: true } },
-  { slug: 'golden-soiree', name: 'Golden Soirée', category: 'birthday', style: 'Luxury Birthday',
-    description: 'Black-tie gold and confetti for an elegant adult celebration.',
-    theme: { preset: 'luxury', darkMode: true, primary: '#D4AF37', accent: '#F5E6C4', background: '#14110D', surface: '#1E1A14', text: '#F3EBDD', headingFont: 'DM Serif Display', bodyFont: 'Montserrat', decoration: 'confetti', heroLayout: 'framed', opening: 'envelope', animation: 'subtle' } },
-  { slug: 'surprise-confetti', name: 'Surprise!', category: 'birthday', style: 'Surprise Party',
-    description: 'Shh… bright confetti and a big reveal. Keep it secret!',
-    theme: { preset: 'party', primary: '#E4572E', accent: '#FFC914', background: '#FFFFFF', surface: '#FFF6E5', text: '#2B2118', headingFont: 'Poppins', bodyFont: 'Poppins', decoration: 'confetti', heroLayout: 'centered', opening: 'curtain', animation: 'rich', radius: 'round' } },
-  { slug: 'sweet-eighteen', name: 'Sweet Eighteen', category: 'birthday', style: '18th Birthday',
-    description: 'Lilac dreams, sparkles and flowing script.',
-    theme: { preset: 'party', primary: '#7B4BB7', accent: '#F7A8C4', background: '#FBF7FF', surface: '#FFFFFF', text: '#3A2A52', headingFont: 'Dancing Script', bodyFont: 'Poppins', decoration: 'stars', heroLayout: 'arch', opening: 'envelope', animation: 'rich' } },
+  { slug: 'pastel-party', name: 'Pastel Party', category: 'birthday', style: 'Kids & Teens · 3D Cake',
+    description: 'Pink and lilac with a 3D cake to blow out, balloons, a polaroid wall and confetti, for kids and teens.',
+    theme: { preset: 'birthday-bash', primary: '#E86A9E', accent: '#A98BE0', background: '#FFF6FA', surface: '#FFFFFF', text: '#4A2E4F', headingFont: 'Fredoka', bodyFont: 'Nunito', decoration: 'balloons', heroLayout: 'centered', opening: 'envelope', animation: 'rich', radius: 'round', effects3d: true },
+    settings: { customer: { colors: false, fonts: false }, rsvp: { allowOpenRsvp: false, collectAttendingCount: true, collectMessage: true, collectDietary: true, maxPartySize: 6 } },
+    sample: { celebrantName: 'Amaya', age: 10, partyTheme: 'Pastel picnic', hostNames: 'Amma & Thaththa', venue: 'Sunshine Garden Café', venueAddress: '24 Flower Road, Colombo 07', dressCode: 'Pastels & party hats',
+      letter: 'Ten whole years of giggles, cartwheels and bedtime stories! Amaya would love you to come and celebrate with cake, games and a little bit of magic.' } },
+  { slug: 'sweet-eighteen', name: 'Midnight Neon', category: 'birthday', style: '18th & 21st · Night Party',
+    description: 'A dark, glowing night-party look with a neon 3D cake, flip countdown and a spinning record, for 18th and 21st birthdays.',
+    theme: { preset: 'birthday-bash', darkMode: true, primary: '#FF3DA5', accent: '#22E3FF', background: '#0B0716', surface: '#160F2A', text: '#F3EEFF', headingFont: 'Space Grotesk', bodyFont: 'Poppins', decoration: 'stars', heroLayout: 'fullbleed', opening: 'envelope', animation: 'rich', radius: 'soft', effects3d: true },
+    settings: { customer: { colors: false, fonts: false }, rsvp: { allowOpenRsvp: false, collectAttendingCount: true, collectMessage: true, collectDietary: true, maxPartySize: 6 } }, },
+  { slug: 'golden-milestone', name: 'Golden Milestone', category: 'birthday', style: '30th · 50th · 60th · Elegant',
+    description: 'Ivory, gold and green with a tiered 3D cake, a handwritten letter and a polaroid wall, for 30th, 50th and 60th birthdays.',
+    theme: { preset: 'birthday-bash', primary: '#2F5D4A', accent: '#C9A24A', background: '#FBF7EE', surface: '#FFFDF7', text: '#2E2A22', headingFont: 'Playfair Display', bodyFont: 'Lora', decoration: 'leaves', heroLayout: 'centered', opening: 'envelope', animation: 'subtle', radius: 'soft', effects3d: true },
+    settings: { customer: { colors: false, fonts: false }, rsvp: { allowOpenRsvp: false, collectAttendingCount: true, collectMessage: true, collectDietary: true, maxPartySize: 6 } },
+    sample: { celebrantName: 'Malini', age: 60, partyTheme: 'Garden dinner', hostNames: 'Nimal, Dilini & Kasun', venue: 'The Lakehouse Terrace', venueAddress: '5 Lake Drive, Kandy', dressCode: 'Garden formal',
+      dressCodeNote: 'Soft colours, comfortable shoes for the lawn.',
+      letter: 'Sixty years of kindness, wisdom and the best kitchen in the family. Please join us for an evening of dinner, music and stories as we celebrate the woman who holds us all together.',
+      wishes: [{ title: 'Priya', description: 'To sixty more years of laughter, Aunty!' }, { title: 'The Pereras', description: 'Wishing you health and happiness always.' }] } },
 
   // --------------------------------------------------------------- engagement
   { slug: 'zahra-rayyan-engagement', name: 'Zahra & Rayyan', category: 'engagement', style: 'Muslim Engagement · Mihrab & Lanterns',
@@ -102,26 +111,22 @@ const TEMPLATES: Seed[] = [
     description: 'Clean, confident layout with agenda, speakers and registration.',
     theme: { preset: 'corporate', primary: '#0F2A4A', accent: '#2F80ED', background: '#F5F7FA', surface: '#FFFFFF', text: '#1B2A3A', headingFont: 'Space Grotesk', bodyFont: 'Inter', decoration: 'geometric', heroLayout: 'split', opening: 'fade', animation: 'subtle', effects3d: true },
     settings: { customer: { fonts: false }, rsvp: { maxPartySize: 2, collectDietary: true } } },
+  { slug: 'corporate-elegance', name: 'Corporate Elegance', category: 'corporate', style: 'Premium 3D Corporate Event',
+    description: 'A midnight-navy experience with a cinematic 3D event stage, live countdown, agenda, speakers, gallery and sponsor showcase.',
+    theme: { preset: 'corporate-elegance', primary: '#C8A96B', accent: '#E8EDF5', background: '#080D18', surface: '#101B32', text: '#E8EDF5', headingFont: 'Space Grotesk', bodyFont: 'Inter', decoration: 'geometric', heroLayout: 'fullbleed', opening: 'none', animation: 'subtle', radius: 'soft', effects3d: true, darkMode: true },
+    settings: { customer: { colors: true, fonts: true, sections: true }, rsvp: { maxPartySize: 2, collectAttendingCount: true, collectDietary: true, collectMessage: true } } },
   { slug: 'launch-night', name: 'Launch Night', category: 'corporate', style: 'Product Launch',
     description: 'Electric violet on black with a full-bleed hero and 3D depth.',
     theme: { preset: 'tech', darkMode: true, primary: '#7C5CFF', accent: '#22D3EE', background: '#0A0A12', surface: '#131322', text: '#E6E6F0', headingFont: 'Space Grotesk', bodyFont: 'Inter', decoration: 'stars', heroLayout: 'fullbleed', opening: 'curtain', animation: 'rich', effects3d: true },
     settings: { rsvp: { maxPartySize: 2 } } },
-  { slug: 'gala-of-excellence', name: 'Gala of Excellence', category: 'corporate', style: 'Awards · Annual Dinner',
-    description: 'Black-tie gold for award nights and annual dinners.',
-    theme: { preset: 'gala', darkMode: true, primary: '#D4AF37', accent: '#8C6D1F', background: '#0E0E10', surface: '#18181C', text: '#EFEAE0', headingFont: 'Cinzel', bodyFont: 'Montserrat', decoration: 'gold-frame', heroLayout: 'framed', opening: 'gate', animation: 'rich' },
-    settings: { rsvp: { maxPartySize: 2, collectDietary: true } } },
-  { slug: 'connect-mixer', name: 'Connect', category: 'corporate', style: 'Networking Event',
-    description: 'Fresh green and amber for meet-ups, mixers and company anniversaries.',
-    theme: { preset: 'modern', primary: '#0B6E4F', accent: '#F2A541', background: '#FAFAF7', surface: '#FFFFFF', text: '#1D2B24', headingFont: 'Poppins', bodyFont: 'DM Sans', decoration: 'geometric', heroLayout: 'centered', opening: 'none', animation: 'subtle' },
-    disable: ['SPEAKERS'] },
 ];
 
 const json = (v: unknown) => v as Prisma.InputJsonValue;
 
-function structureFor(categorySlug: string | null | undefined, disable: string[] = [], preset?: string) {
+function structureFor(categorySlug: string | null | undefined, disable: string[] = [], preset?: string, sample?: Record<string, unknown>) {
   const kit = starterKitFor(categorySlug, preset);
   return {
-    sampleData: json(kit.sample),
+    sampleData: json({ ...kit.sample, ...sample }),
     sections: {
       create: kit.sections.map((s, i) => ({
         type: s.type, title: s.title ?? null, subtitle: s.subtitle ?? null, body: s.body ?? null,
@@ -161,7 +166,7 @@ async function seedCatalogue() {
         slug: t.slug, name: t.name, description: t.description, style: t.style, categoryId: cat.id, sortOrder: i + 1, price: STARTER_PRICE[t.category] ?? 999,
         status: TemplateStatus.PUBLISHED, publishedAt: new Date(),
         theme: json({ ...DEFAULT_THEME, ...t.theme }), settings: json(settings),
-        ...structureFor(t.category, t.disable, t.theme.preset),
+        ...structureFor(t.category, t.disable, t.theme.preset, t.sample),
       },
     });
     created++;
@@ -192,7 +197,7 @@ async function seedCatalogue() {
         await tx.templateField.deleteMany({ where: { templateId: existing.id } });
         await tx.template.update({
           where: { id: existing.id },
-          data: { style: t.style, description: t.description, theme: json({ ...DEFAULT_THEME, ...t.theme }), settings: json(settings), ...structureFor(t.category, t.disable, preset) },
+          data: { style: t.style, description: t.description, theme: json({ ...DEFAULT_THEME, ...t.theme }), settings: json(settings), ...structureFor(t.category, t.disable, preset, t.sample) },
         });
         return tx.invitation.updateMany({ where: { templateId: existing.id }, data: { theme: json({}) } });
       });
@@ -206,7 +211,7 @@ async function seedCatalogue() {
       prisma.templateField.deleteMany({ where: { templateId: existing.id } }),
       prisma.template.update({
         where: { id: existing.id },
-        data: { name: t.name, description: t.description, style: t.style, theme: json({ ...DEFAULT_THEME, ...t.theme }), settings: json(settings), ...structureFor(t.category, t.disable, preset) },
+        data: { name: t.name, description: t.description, style: t.style, theme: json({ ...DEFAULT_THEME, ...t.theme }), settings: json(settings), ...structureFor(t.category, t.disable, preset, t.sample) },
       }),
     ]);
     // Keep the "untouched" marker so later design upgrades can still apply.
@@ -259,8 +264,45 @@ async function seedAdmin() {
   console.log(`✔ Admin account created for ${email}`);
 }
 
+/**
+ * Optional demo logins (SEED_DEMO_ACCOUNTS=true): one ADMIN and one CUSTOMER with
+ * known credentials, for portfolio/demo deployments. Their passwords are reset and
+ * the accounts re-enabled on every seed so a visitor can never lock the demo out.
+ * The frontend shows matching one-click buttons when VITE_DEMO_LOGIN=true.
+ */
+const DEMO_DEFAULTS = {
+  admin: { name: 'Demo Admin', email: 'demo-admin@inviteaura.app', password: 'DemoAdmin2026' },
+  customer: { name: 'Demo Customer', email: 'demo-customer@inviteaura.app', password: 'DemoCustomer2026' },
+};
+
+async function seedDemoAccount(role: Role, fallback: { name: string; email: string; password: string }) {
+  const prefix = role === Role.ADMIN ? 'DEMO_ADMIN' : 'DEMO_CUSTOMER';
+  const name = (process.env[`${prefix}_NAME`] ?? fallback.name).trim();
+  const email = (process.env[`${prefix}_EMAIL`] || fallback.email).trim().toLowerCase();
+  const password = process.env[`${prefix}_PASSWORD`] || fallback.password;
+  if (!PASSWORD_REGEX.test(password)) throw new Error(`${prefix}_PASSWORD rejected: ${PASSWORD_MESSAGE}`);
+
+  const existing = await prisma.user.findUnique({ where: { email } });
+  if (existing && existing.role !== role) {
+    throw new Error(`${email} already exists as a ${existing.role}; refusing to reuse it as a demo ${role}.`);
+  }
+  const passwordHash = await argon2.hash(password, ARGON2_OPTIONS);
+  const verified = { emailVerified: true, emailVerifiedAt: new Date(), isActive: true };
+  if (existing) {
+    await prisma.user.update({ where: { id: existing.id }, data: { name, passwordHash, passwordChangedAt: new Date(), ...verified } });
+    console.log(`✔ Demo ${role.toLowerCase()} refreshed: ${email}`);
+  } else {
+    await prisma.user.create({ data: { name, email, passwordHash, role, ...verified } });
+    console.log(`✔ Demo ${role.toLowerCase()} created: ${email}`);
+  }
+}
+
 async function main() {
   await seedCatalogue();
+  if (process.env.SEED_DEMO_ACCOUNTS === 'true') {
+    await seedDemoAccount(Role.ADMIN, DEMO_DEFAULTS.admin);
+    await seedDemoAccount(Role.CUSTOMER, DEMO_DEFAULTS.customer);
+  }
   if (process.env.SEED_SKIP_ADMIN === 'true') return;
   await seedAdmin();
 }

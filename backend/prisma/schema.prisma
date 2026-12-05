@@ -444,6 +444,8 @@ model Guest {
   name               String     @db.VarChar(100)
   email              String?    @db.VarChar(254)
   phone              String?    @db.VarChar(30)
+  companyName        String?    @map("company_name") @db.VarChar(100)
+  jobTitle           String?    @map("job_title") @db.VarChar(100)
   groupName          String?    @map("group_name") @db.VarChar(60)
   /// Maximum number of people this invitation admits (guest + companions)
   partySize          Int        @default(1) @map("party_size")
@@ -453,6 +455,8 @@ model Guest {
   dietary            String?    @db.VarChar(300)
   rsvpMessage        String?    @map("rsvp_message") @db.VarChar(500)
   notes              String?    @db.VarChar(300)
+  /// Shown to the guest on their personal invitation (e.g. "4" or "Rose table")
+  tableNumber        String?    @map("table_number") @db.VarChar(20)
   /// How this guest record was created
   source             RsvpSource @default(HOST)
   /// Bump to revoke the guest's current invitation link (links are HMAC-signed, never stored)
