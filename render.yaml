@@ -1,0 +1,51 @@
+# Render Blueprint for the InviteAura API (see docs/DEPLOYMENT.md).
+# Values marked `sync: false` are entered in the Render dashboard; never commit secrets.
+services:
+  - type: web
+    name: inviteaura-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    # --include=dev: NODE_ENV=production would otherwise skip the Nest + Prisma CLIs needed to build
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: strict
+      - key: STORAGE_DRIVER
+        value: cloudinary
+      - key: MAIL_TRANSPORT
+        value: smtp
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: INVITE_LINK_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
