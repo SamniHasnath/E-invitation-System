@@ -95,6 +95,27 @@ Already set by the blueprint: `NODE_ENV=production`, `STORAGE_DRIVER=cloudinary`
 
 Invitation websites live at `https://<frontend-domain>/invite/<slug>`, and personal guest links add `?g=<token>`. Both are produced by the backend from `FRONTEND_URL`, so after attaching a custom domain, **update `FRONTEND_URL` and `CORS_ORIGINS`** and redeploy the backend. Old `/i/<token>` links keep working (they redirect).
 
+## 5b. Demo logins (optional, for demos and portfolios)
+
+Gives visitors one-click sign-in as a **customer** and as an **admin** without registering.
+
+1. Seed the two demo accounts. You can run this again whenever you like: it resets their passwords and re-enables them.
+   ```bash
+   cd backend
+   DATABASE_URL="..." SEED_DEMO_ACCOUNTS=true SEED_SKIP_ADMIN=true npm run db:seed
+   ```
+   PowerShell: `$env:SEED_DEMO_ACCOUNTS="true"; $env:SEED_SKIP_ADMIN="true"; npm run db:seed`.
+2. In Vercel (or `frontend/.env` locally) set `VITE_DEMO_LOGIN=true` and redeploy. The login page then shows a **Demo access** box.
+
+| Role | Email | Password |
+|---|---|---|
+| Customer | `demo-customer@inviteaura.app` | `DemoCustomer2026` |
+| Admin | `demo-admin@inviteaura.app` | `DemoAdmin2026` |
+
+To use other credentials, set `DEMO_ADMIN_EMAIL` / `DEMO_ADMIN_PASSWORD` / `DEMO_CUSTOMER_EMAIL` / `DEMO_CUSTOMER_PASSWORD` when seeding, **and** the matching `VITE_DEMO_*` variables in the frontend.
+
+> These credentials are public. Anyone can sign in as the demo admin, so they can edit templates and disable customers. Don't enable demo logins on a deployment that holds real customer data, and re-run the seed if a visitor changes a demo password.
+
 ## 6. Production checklist
 
 - [ ] `NODE_ENV=production` (enforces secure cookies and real SMTP)
