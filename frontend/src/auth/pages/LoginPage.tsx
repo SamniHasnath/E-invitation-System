@@ -9,6 +9,7 @@ import { Alert } from '../../components/ui/Alert';
 import { toApiError } from '../../services/api/errors';
 import { validateEmail } from '../../utils/validation';
 import { safeRedirect } from '../../utils/roles';
+import { DEMO_ACCOUNTS, DEMO_LOGIN_ENABLED, type DemoAccount } from '../demoAccounts';
 
 interface FormErrors {
   email?: string;
@@ -40,12 +41,23 @@ export function LoginPage() {
     const next = validate();
     setErrors(next);
     if (next.email || next.password) return;
+    await signIn(email.trim(), password);
+  }
 
+  /** One-click sign-in with a public demo account (demo deployments only). */
+  async function signInAsDemo(account: DemoAccount) {
+    setEmail(account.email);
+    setPassword(account.password);
+    setErrors({});
+    await signIn(account.email, account.password);
+  }
+
+  async function signIn(emailValue: string, passwordValue: string) {
     setSubmitting(true);
     setBanner(null);
     try {
       // The server decides the role; we only route on what it returns.
-      const user = await login(email.trim(), password);
+      const user = await login(emailValue, passwordValue);
       setSucceeded(true);
       navigate(safeRedirect(state.from, user.role), { replace: true });
     } catch (err) {
@@ -137,6 +149,30 @@ export function LoginPage() {
       <Button type="submit" fullWidth loading={submitting || succeeded} loadingText={succeeded ? 'Welcome back…' : 'Signing in…'}>
         Sign In
       </Button>
+
+      {DEMO_LOGIN_ENABLED && (
+        <div className="rounded-2xl border border-dashed border-gold/60 bg-ivory/60 p-4" aria-labelledby="demo-access-title">
+          <p id="demo-access-title" className="text-xs font-medium uppercase tracking-[0.2em] text-gold">
+            Demo access
+          </p>
+          <p className="mt-1 text-[13px] text-muted">Explore without signing up. Demo data may be reset at any time.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {DEMO_ACCOUNTS.map((account) => (
+              <button
+                key={account.role}
+                type="button"
+                disabled={submitting || succeeded}
+                onClick={() => signInAsDemo(account)}
+                className="rounded-xl border border-beige bg-surface px-3 py-2.5 text-left transition-colors hover:border-gold disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <span className="block text-sm font-medium text-cocoa">{account.label}</span>
+                <span className="mt-0.5 block text-xs text-muted">{account.description}</span>
+                <span className="mt-1 block truncate font-mono text-[11px] text-muted">{account.email}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </AuthForm>
   );
 }
