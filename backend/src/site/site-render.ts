@@ -58,6 +58,7 @@ export interface GuestView {
   dietary: string | null;
   rsvpMessage: string | null;
   respondedAt: Date | null;
+  tableNumber?: string | null;
 }
 
 export interface SitePayloadInput {

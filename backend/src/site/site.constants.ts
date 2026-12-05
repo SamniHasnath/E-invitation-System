@@ -6,7 +6,7 @@
 
 export const SECTION_TYPES = [
   'OPENING', 'HERO', 'INTRO', 'COUNTDOWN', 'STORY', 'GALLERY', 'EVENT_DETAILS', 'SCHEDULE',
-  'SPEAKERS', 'LOCATION', 'DRESS_CODE', 'GIFTS', 'RSVP', 'FAQ', 'CONTACT', 'FOOTER',
+  'SPEAKERS', 'SPONSORS', 'LOCATION', 'DRESS_CODE', 'GIFTS', 'RSVP', 'FAQ', 'CONTACT', 'FOOTER', 'MUSIC', 'WISHES',
 ] as const;
 export type SectionType = (typeof SECTION_TYPES)[number];
 
@@ -55,7 +55,7 @@ export const ANIMATION_LEVELS = ['none', 'subtle', 'rich'] as const;
 export const RADII = ['none', 'soft', 'round'] as const;
 export const PRESETS = [
   'classic', 'floral', 'royal', 'minimal', 'luxury', 'modern', 'beach', 'romantic', 'traditional',
-  'kids', 'neon', 'party', 'silver', 'golden', 'corporate', 'tech', 'gala', 'nikah', 'seaside-promise', 'muslim-engagement', 'nikkah-bloom',
+  'kids', 'neon', 'party', 'silver', 'golden', 'corporate', 'corporate-elegance', 'tech', 'gala', 'nikah', 'seaside-promise', 'muslim-engagement', 'nikkah-bloom', 'birthday-bash', 'thirumanam',
 ] as const;
 
 export const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;

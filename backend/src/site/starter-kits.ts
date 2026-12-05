@@ -286,6 +286,84 @@ const CORPORATE: StarterKit = {
   },
 };
 
+const CORPORATE_ELEGANCE: StarterKit = {
+  fields: [
+    f('companyName', 'Company name', 'TEXT', 'Organisation', { isRequired: true, placeholder: 'Meridian Group', validation: { maxLength: 80 } }),
+    f('companyLogo', 'Company logo', 'IMAGE', 'Organisation'),
+    f('companyIntroduction', 'Company introduction', 'TEXTAREA', 'Organisation', { validation: { maxLength: 1200 } }),
+    f('title', 'Event title', 'TEXT', 'Event', { isRequired: true, placeholder: 'Corporate Innovation Forum 2027' }),
+    f('eventCategory', 'Event category badge', 'TEXT', 'Event', { defaultValue: 'LEADERSHIP FORUM', placeholder: 'Conference, Product Launch…', validation: { maxLength: 40 } }),
+    f('message', 'Event description', 'TEXTAREA', 'Event', { defaultValue: 'An evening of bold ideas, meaningful conversations and the people shaping what comes next.', validation: { maxLength: 1200 } }),
+    f('objectives', 'Event objectives', 'TEXTAREA', 'Event', { validation: { maxLength: 800 } }),
+    f('highlights', 'Event highlights', 'LIST', 'Event', { helpText: 'Add each highlight as an item title with an optional description.' }),
+    ...LOGISTICS,
+    f('parkingInfo', 'Parking information', 'TEXTAREA', 'When & where', { validation: { maxLength: 500 } }),
+    f('venueImage', 'Venue image', 'IMAGE', 'Photos'),
+    f('coverImage', 'Hero image', 'IMAGE', 'Photos'),
+    f('gallery', 'Event gallery', 'GALLERY', 'Photos', { validation: { max: 24 } }),
+    SCHEDULE_FIELD('Event agenda'),
+    f('speakers', 'Speakers and special guests', 'LIST', 'Programme', { helpText: 'Add a name, role, biography, portrait and optional HTTPS profile link.' }),
+    f('sponsors', 'Sponsors and partners', 'LIST', 'Partners', { helpText: 'Add sponsor name, level, description, logo and optional HTTPS website.' }),
+    f('dressCode', 'Dress code', 'SELECT', 'Guest information', { options: ['Business formal', 'Business casual', 'Black tie', 'Smart casual'], defaultValue: 'Business formal' }),
+    f('dressCodeNote', 'Dress code note', 'TEXTAREA', 'Guest information', { validation: { maxLength: 400 } }),
+    ...CONTACT,
+    f('socialLinks', 'Company social links', 'LIST', 'Contact', { helpText: 'Use the item title for the platform and the optional link for its HTTPS profile URL.' }),
+  ],
+  sections: [
+    sec('OPENING', { title: '{{companyName}}', subtitle: 'INVITES YOU' }),
+    sec('HERO', { title: '{{title}}', subtitle: '{{companyName}} presents', config: { showDate: true, showLogo: true, categoryLabel: '{{eventCategory}}' } }),
+    sec('COUNTDOWN', { title: 'The event begins in' }),
+    sec('INTRO', { title: 'Ideas move us forward', subtitle: 'ABOUT THE EVENT' }),
+    sec('EVENT_DETAILS', { title: 'Event at a glance' }),
+    sec('SCHEDULE', { title: 'The agenda', subtitle: 'A day designed for discovery' }),
+    sec('SPEAKERS', { title: 'The people shaping tomorrow', subtitle: 'SPEAKERS & SPECIAL GUESTS', customerCanHide: true }),
+    sec('GALLERY', { title: 'Inside the experience', subtitle: 'EVENT GALLERY', customerCanHide: true }),
+    sec('SPONSORS', { title: 'Made possible together', subtitle: 'OUR SPONSORS & PARTNERS', customerCanHide: true }),
+    sec('LOCATION', { title: 'Meet us there', subtitle: 'VENUE & DIRECTIONS', config: { showMap: true } }),
+    sec('DRESS_CODE', { title: 'What to wear', customerCanHide: true }),
+    sec('RSVP', { title: 'Reserve your place', subtitle: 'Kindly reply by {{rsvpDeadline}}' }),
+    sec('CONTACT', { title: 'Questions? We are here to help' }),
+    sec('FOOTER', { body: '© {{companyName}} · Presented with care by InviteAura' }),
+  ],
+  sample: {
+    companyName: 'Meridian Group', title: 'Corporate Innovation Forum 2027', eventCategory: 'LEADERSHIP FORUM', hostNames: 'Meridian Group',
+    message: 'An evening of bold ideas, meaningful conversations and the people shaping what comes next.',
+    companyIntroduction: 'Meridian Group brings people and perspectives together to create lasting progress across the region.',
+    objectives: 'Connect leaders across industries, share practical approaches to innovation and build partnerships for the future.',
+    eventDate: '2027-06-10T03:30:00.000Z', endDate: '2027-06-10T11:30:00.000Z', rsvpDeadline: '2027-05-27T18:29:00.000Z',
+    venue: 'The Grand Meridian', venueAddress: '25 Galle Face Centre Road, Colombo 02', mapUrl: '', parkingInfo: 'Guest parking is available in the adjacent car park. Please show your event confirmation at the entrance.',
+    schedule: [
+      { time: '09:00–09:30 AM', title: 'Guest registration', description: 'Welcome coffee and delegate check-in.' },
+      { time: '09:30–10:00 AM', title: 'Opening ceremony', description: 'Welcome and opening remarks.' },
+      { time: '10:00–10:30 AM', title: 'Welcome address', subtitle: 'Meridian Group leadership', description: 'A perspective on the opportunities ahead.' },
+      { time: '10:30–11:30 AM', title: 'Keynote session', subtitle: 'Featured speaker', description: 'Ideas and practical insights for tomorrow.' },
+      { time: '11:30 AM–12:00 PM', title: 'Networking break', description: 'Connect with fellow guests.' },
+      { time: '12:00–01:00 PM', title: 'Main conference', description: 'Perspectives from across the industry.' },
+      { time: '01:00–02:00 PM', title: 'Networking lunch', description: 'Lunch and conversation.' },
+      { time: '02:00–04:00 PM', title: 'Panel discussion', description: 'A collaborative look at emerging opportunities.' },
+      { time: '04:00 PM', title: 'Closing ceremony', description: 'Closing remarks and next steps.' },
+    ],
+    speakers: [
+      { title: 'Featured Speaker', subtitle: 'Innovation & strategy', description: 'A guest perspective on turning new ideas into practical progress.' },
+      { title: 'Industry Leader', subtitle: 'Business transformation', description: 'Insights from leaders building resilient, future-ready teams.' },
+      { title: 'Forum Host', subtitle: 'Meridian Group', description: 'Opening remarks and a welcome to all forum delegates.' },
+    ],
+    highlights: [
+      { title: 'Fresh perspectives', description: 'Hear ideas from across industries.' },
+      { title: 'Useful conversations', description: 'Meet peers and future collaborators.' },
+      { title: 'A clear next step', description: 'Leave with practical ways to move forward.' },
+    ],
+    gallery: [],
+    sponsors: [
+      { title: 'Northstar Partners', subtitle: 'PLATINUM PARTNER', description: 'Supporting a future built through collaboration.' },
+      { title: 'Meridian Bank', subtitle: 'GOLD PARTNER', description: 'Proud to support this year’s forum.' },
+      { title: 'Lumina Group', subtitle: 'EVENT PARTNER', description: 'Bringing leaders together.' },
+    ],
+    dressCode: 'Business formal', dressCodeNote: 'We look forward to welcoming you. Please bring your event confirmation for check-in.',
+    contactName: 'Meridian Events Team', contactEmail: 'events@example.com', contactPhone: '+94 11 555 0100', socialLinks: [],
+  },
+};
+
 // ============================================================== nikah (design: preset 'nikah')
 
 /**
@@ -682,7 +760,131 @@ export const GENERIC_KIT: StarterKit = {
 };
 
 /** Designs with their own renderer bring their own structure, whatever the category. */
-export const DESIGN_KITS: Record<string, StarterKit> = { nikah: NIKAH, 'seaside-promise': SEASIDE_PROMISE, 'muslim-engagement': MUSLIM_ENGAGEMENT, 'nikkah-bloom': NIKKAH_BLOOM };
+// ============================================================== birthday bash (3D birthday design)
+
+/**
+ * The 3D birthday design ('birthday-bash'): envelope intro that greets the guest by name,
+ * a Three.js cake with one candle per year, an extruded age number, the hosts' letter,
+ * flip-tile countdown, details with a 3D map pin, party plan, polaroid wall, a record
+ * player for the song, a wishes wall and a personal RSVP. Field keys are a superset of
+ * the plain birthday kit, so birthday websites keep their content when moved onto it.
+ */
+const BIRTHDAY_BASH: StarterKit = {
+  fields: [
+    f('celebrantName', 'Birthday person', 'TEXT', 'Celebrant', { isRequired: true, placeholder: 'Kavya', validation: { maxLength: 60 } }),
+    f('age', 'Turning (age)', 'NUMBER', 'Celebrant', { isRequired: true, helpText: 'Sets the candles on the cake and the big 3D number', validation: { min: 1, max: 100 } }),
+    f('partyTheme', 'Party theme', 'TEXT', 'Celebrant', { placeholder: 'Glow party', validation: { maxLength: 60 } }),
+    f('message', 'Invitation line', 'TEXTAREA', 'Celebrant', { defaultValue: 'Come celebrate with cake, music and lots of fun!', validation: { maxLength: 300 } }),
+    f('hostNames', 'Hosted by', 'TEXT', 'Hosts’ letter', { placeholder: 'Amma & Thaththa', validation: { maxLength: 80 } }),
+    f('letter', 'Letter to your guests', 'TEXTAREA', 'Hosts’ letter', { helpText: 'Shown as a handwritten letter', validation: { maxLength: 1200 } }),
+    ...LOGISTICS,
+    ...MEDIA,
+    SCHEDULE_FIELD('Party plan'),
+    ...DRESS,
+    f('songTitle', 'Song title', 'TEXT', 'Music', { placeholder: 'Happy Birthday', validation: { maxLength: 80 } }),
+    f('songArtist', 'Artist', 'TEXT', 'Music', { validation: { maxLength: 80 } }),
+    f('songUrl', 'Song link (MP3)', 'URL', 'Music', { helpText: 'A direct link to an .mp3 file. Leave empty to play a Happy Birthday tune.' }),
+    f('wishes', 'Wishes wall', 'LIST', 'Wishes', { helpText: 'Each item: a name (title) and their wish (description). A guest’s own RSVP note shows on their personal invitation.', validation: { max: 24 } }),
+    f('giftInfo', 'Gift information', 'TEXTAREA', 'Extras', { validation: { maxLength: 500 } }),
+    ...CONTACT,
+  ],
+  sections: [
+    sec('OPENING', { title: 'You’re invited', subtitle: 'Tap the envelope to open' }),
+    sec('HERO', { title: '{{celebrantName}}', subtitle: 'is turning {{age}}!', config: { showDate: true } }),
+    sec('INTRO', { title: 'A note from {{hostNames}}' }),
+    sec('COUNTDOWN', { title: 'The party starts in' }),
+    sec('EVENT_DETAILS', { title: 'Party details' }),
+    sec('SCHEDULE', { title: 'Party plan', customerCanHide: true }),
+    sec('GALLERY', { title: 'Photo wall', customerCanHide: true }),
+    sec('MUSIC', { title: 'Party anthem', customerCanHide: true }),
+    sec('WISHES', { title: 'Wishes wall', customerCanHide: true }),
+    sec('GIFTS', { title: 'Gifts', customerCanHide: true }),
+    sec('RSVP', { title: 'Will you be there?', subtitle: 'Kindly reply by {{rsvpDeadline}}' }),
+    sec('FOOTER', { body: 'See you at the party!' }),
+  ],
+  sample: {
+    celebrantName: 'Kavya', age: 21, partyTheme: 'Glow party', hostNames: 'Amma & Thaththa',
+    message: 'Come celebrate with cake, music and lots of fun!',
+    letter: 'Twenty-one years ago our little girl arrived and filled our home with laughter. This year we want to celebrate her with the people who made those years so special. Come hungry, come ready to dance, and bring your loudest birthday song.',
+    venue: 'Skyline Rooftop Lounge', venueAddress: '88 Marine Drive, Colombo 03', dressCode: 'Dress to shine',
+    dressCodeNote: 'Anything sparkly, bright or glowing.',
+    schedule: [
+      { time: '7:00 PM', title: 'Doors open', description: 'Welcome drinks and the photo booth' },
+      { time: '8:00 PM', title: 'Dinner', description: 'Buffet on the terrace' },
+      { time: '9:00 PM', title: 'Cake & candles', description: 'Sing loud, then make a wish' },
+      { time: '9:30 PM', title: 'Dance floor', description: 'DJ till late' },
+    ],
+    songTitle: 'Happy Birthday', songArtist: 'Everyone, together',
+    wishes: [
+      { title: 'Nethmi', description: 'Happiest birthday, superstar! Can’t wait to dance with you.' },
+      { title: 'Uncle Ravi', description: 'Twenty-one already! Wishing you every success and joy.' },
+      { title: 'Kavindu', description: 'Save me a slice of that cake!' },
+    ],
+    giftInfo: 'Your presence is the best gift. If you would like to bring something, a handwritten card would mean the world.',
+    contactName: 'Amma', contactPhone: '+94 77 123 4567',
+  },
+};
+
+// ============================================================== thirumanam (Tamil Hindu wedding)
+
+/**
+ * Thirumanam ('thirumanam'): a Tamil Hindu wedding website in ivory and gold. An envelope with
+ * a "உ" seal greets the guest by name; a temple arch frames the couple under a swaying toran,
+ * with Ganesha, brass lamps and falling petals in 3D; then the blessing, the Muhurtham and
+ * reception cards with maps, a flip countdown, photos, a personal RSVP, calendar and share.
+ */
+const THIRUMANAM: StarterKit = {
+  fields: [
+    f('brideName', 'Bride’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Priya', validation: { maxLength: 60 } }),
+    f('groomName', 'Groom’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Karthik', validation: { maxLength: 60 } }),
+    f('brideParents', 'Bride’s parents', 'TEXT', 'Families', { placeholder: 'Mr. & Mrs. Sivakumar', validation: { maxLength: 100 } }),
+    f('groomParents', 'Groom’s parents', 'TEXT', 'Families', { placeholder: 'Mr. & Mrs. Rajendran', validation: { maxLength: 100 } }),
+    f('tamilTitle', 'Tamil heading', 'TEXT', 'Invitation', { defaultValue: 'திருமண அழைப்பிதழ்', helpText: 'Shown above the names. Leave empty to hide.', validation: { maxLength: 60 } }),
+    f('blessing', 'Blessing line', 'TEXT', 'Invitation', { defaultValue: 'With the blessings of the Almighty', validation: { maxLength: 100 } }),
+    f('message', 'Invitation message', 'TEXTAREA', 'Invitation', { defaultValue: 'Together with their families, we joyfully invite you to the wedding celebration of', validation: { maxLength: 300 } }),
+    f('presenceNote', 'Closing line', 'TEXT', 'Invitation', { defaultValue: 'Your gracious presence and blessings are lovingly requested.', validation: { maxLength: 160 } }),
+    f('coverImage', 'Couple photo', 'IMAGE', 'Photos', { helpText: 'Shown inside the temple arch' }),
+    f('eventDate', 'Muhurtham starts', 'DATETIME', 'Wedding ceremony', { isRequired: true }),
+    f('endDate', 'Muhurtham ends', 'DATETIME', 'Wedding ceremony'),
+    f('venue', 'Ceremony venue', 'TEXT', 'Wedding ceremony', { isRequired: true, placeholder: 'Sri Murugan Kovil' }),
+    f('venueAddress', 'Ceremony address', 'TEXTAREA', 'Wedding ceremony', { placeholder: 'Temple Road, Jaffna' }),
+    f('mapUrl', 'Ceremony Google Maps link', 'URL', 'Wedding ceremony', { helpText: 'Paste the “Share” link from Google Maps' }),
+    f('receptionTitle', 'Reception title', 'TEXT', 'Lunch & reception', { defaultValue: 'Wedding Lunch & Reception', helpText: 'Leave the venue empty to hide this card.', validation: { maxLength: 60 } }),
+    f('receptionWhen', 'Reception time', 'TEXT', 'Lunch & reception', { placeholder: 'Following the wedding ceremony', validation: { maxLength: 80 } }),
+    f('receptionVenue', 'Reception venue', 'TEXT', 'Lunch & reception', { placeholder: 'Lotus Grand Hall', validation: { maxLength: 100 } }),
+    f('receptionAddress', 'Reception address', 'TEXTAREA', 'Lunch & reception', { validation: { maxLength: 200 } }),
+    f('receptionMapUrl', 'Reception Google Maps link', 'URL', 'Lunch & reception'),
+    f('rsvpDeadline', 'RSVP deadline', 'DATETIME', 'RSVP'),
+    f('gallery', 'Photo gallery', 'GALLERY', 'Photos', { validation: { max: 24 } }),
+    f('dressCode', 'Dress code', 'TEXT', 'Extras', { placeholder: 'Traditional attire', validation: { maxLength: 60 } }),
+    f('giftInfo', 'Gift note', 'TEXTAREA', 'Extras', { validation: { maxLength: 500 } }),
+    ...CONTACT,
+  ],
+  sections: [
+    sec('OPENING', { title: 'You are cordially invited to the wedding of', subtitle: 'Tap to open' }),
+    sec('HERO', { title: '{{brideName}} & {{groomName}}', config: { showDate: true } }),
+    sec('INTRO', { title: '{{blessing}}' }),
+    sec('EVENT_DETAILS', { title: 'Wedding events', subtitle: 'Subha Muhurtham' }),
+    sec('COUNTDOWN', { title: 'Time until we say I do' }),
+    sec('GALLERY', { title: 'Moments', customerCanHide: true }),
+    sec('GIFTS', { title: 'Blessings & gifts', customerCanHide: true }),
+    sec('RSVP', { title: 'Will you bless us with your presence?', subtitle: 'Kindly reply by {{rsvpDeadline}}' }),
+    sec('FOOTER', { body: 'With love & blessings' }),
+  ],
+  sample: {
+    brideName: 'Priya', groomName: 'Karthik', brideParents: 'Mr. & Mrs. Sivakumar', groomParents: 'Mr. & Mrs. Rajendran',
+    tamilTitle: 'திருமண அழைப்பிதழ்', blessing: 'With the blessings of the Almighty',
+    message: 'Together with their families, we joyfully invite you to the wedding celebration of',
+    presenceNote: 'Your gracious presence and blessings are lovingly requested.',
+    venue: 'Sri Murugan Kovil', venueAddress: 'Temple Road, Jaffna',
+    receptionTitle: 'Wedding Lunch & Reception', receptionWhen: 'Following the wedding ceremony', receptionVenue: 'Lotus Grand Hall', receptionAddress: 'Station Road, Jaffna',
+    dressCode: 'Traditional attire',
+    giftInfo: 'Your blessings are the greatest gift. If you wish to give a gift, a contribution towards our new home would be cherished.',
+    contactName: 'Sivakumar family', contactPhone: '+94 77 123 4567',
+  },
+};
+
+export const DESIGN_KITS: Record<string, StarterKit> = { nikah: NIKAH, 'seaside-promise': SEASIDE_PROMISE, 'muslim-engagement': MUSLIM_ENGAGEMENT, 'nikkah-bloom': NIKKAH_BLOOM, 'corporate-elegance': CORPORATE_ELEGANCE, 'birthday-bash': BIRTHDAY_BASH, thirumanam: THIRUMANAM };
 
 export const starterKitFor = (categorySlug?: string | null, preset?: string | null): StarterKit =>
   (preset && DESIGN_KITS[preset]) || (categorySlug && STARTER_KITS[categorySlug]) || GENERIC_KIT;

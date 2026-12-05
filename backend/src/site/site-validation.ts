@@ -131,7 +131,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+()\d\s.-]{5,30}$/;
-const LIST_LIMITS = { time: 40, title: 150, subtitle: 150, description: 800, image: 500 } as const;
+const LIST_LIMITS = { time: 40, endTime: 40, title: 150, subtitle: 150, description: 800, image: 500, url: 500, icon: 40 } as const;
 
 function asHttpsUrl(v: unknown): string | null {
   if (typeof v !== 'string' || v.length > 500) return null;
@@ -236,7 +236,7 @@ export function validateFieldValue(field: FieldDef, raw: unknown, ctx: ValueCont
           if (typeof v !== 'string') fail(`${field.label} item ${i + 1}: ${k} must be text`);
           const s = (v as string).trim();
           if (s.length > LIST_LIMITS[k as keyof typeof LIST_LIMITS]) fail(`${field.label} item ${i + 1}: ${k} is too long`);
-          out[k] = k === 'image' ? image(s) : s;
+          out[k] = k === 'image' ? image(s) : k === 'url' ? (asHttpsUrl(s) ?? fail(`${field.label} item ${i + 1} link must use HTTPS`)) : s;
         }
         if (!out.title && !out.description) fail(`${field.label} item ${i + 1} needs a title or description`);
         return out;

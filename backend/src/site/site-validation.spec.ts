@@ -47,6 +47,8 @@ describe('validateFieldValue', () => {
 
   it('list items are shape-checked', () => {
     expect(validateFieldValue(field('LIST'), [{ time: '4 PM', title: ' Ceremony ' }], ctx)).toEqual([{ time: '4 PM', title: 'Ceremony' }]);
+    expect(validateFieldValue(field('LIST'), [{ title: 'Northstar', subtitle: 'Platinum', url: 'https://example.com', endTime: '10:30 AM' }], ctx)).toEqual([{ title: 'Northstar', subtitle: 'Platinum', url: 'https://example.com/', endTime: '10:30 AM' }]);
+    bad(() => validateFieldValue(field('LIST'), [{ title: 'Northstar', url: 'http://example.com' }], ctx));
     bad(() => validateFieldValue(field('LIST'), [{ script: '<x>' }], ctx));
     bad(() => validateFieldValue(field('LIST'), [{ time: '4 PM' }], ctx));
   });
