@@ -3,6 +3,8 @@
  * They must match the accounts the backend seed creates with SEED_DEMO_ACCOUNTS=true.
  * These are deliberately public credentials — only enable them on demo deployments.
  */
+import { MOCK_API_ENABLED } from '../mock/mockMode';
+
 export interface DemoAccount {
   role: 'ADMIN' | 'CUSTOMER';
   label: string;
@@ -13,7 +15,8 @@ export interface DemoAccount {
 
 const env = import.meta.env;
 
-export const DEMO_LOGIN_ENABLED = env.VITE_DEMO_LOGIN === 'true';
+/** Shown when asked for, and always in sample-data mode (only demo accounts work there). */
+export const DEMO_LOGIN_ENABLED = env.VITE_DEMO_LOGIN === 'true' || MOCK_API_ENABLED;
 
 export const DEMO_ACCOUNTS: DemoAccount[] = [
   {

@@ -3,10 +3,15 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
+// Vercel builds have no backend yet, so they default to the built-in sample-data API
+// (src/mock). Set VITE_MOCK_API=false in Vercel once a real API is connected.
+const mockApi = process.env.VITE_MOCK_API ?? (process.env.VERCEL === '1' ? 'true' : 'false');
+
 // In development the API is proxied through Vite, so the refresh-token cookie
 // is first-party (same origin) and SameSite=Strict works without extra config.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  define: { 'import.meta.env.VITE_MOCK_API': JSON.stringify(mockApi) },
   server: {
     port: 5173,
     proxy: {
