@@ -1,0 +1,143 @@
+/*
+ * Invitation website stylesheet. Everything is scoped under .site-root and reads
+ * the theme's CSS variables (see theme.ts › themeVars), so one renderer produces
+ * a different visual identity per template. Layout uses container queries
+ * (@container on .site-root), so previews in a narrow frame are truly "mobile".
+ */
+.site-root {
+  container-type: inline-size;
+  --s-muted: color-mix(in srgb, var(--s-text) 68%, transparent);
+  --s-line: color-mix(in srgb, var(--s-accent) 38%, transparent);
+  --s-soft: color-mix(in srgb, var(--s-primary) 6%, var(--s-bg));
+  background: var(--s-bg);
+  color: var(--s-text);
+  font-family: var(--s-body);
+  -webkit-font-smoothing: antialiased;
+}
+.site-root ::selection { background: color-mix(in srgb, var(--s-accent) 35%, transparent); }
+.site-root :focus-visible { outline: 2px solid var(--s-accent); outline-offset: 3px; }
+
+.s-heading {
+  font-family: var(--s-heading);
+  font-weight: var(--s-heading-weight);
+  color: var(--s-primary);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.s-eyebrow {
+  font-family: var(--s-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--s-accent);
+  font-weight: 600;
+}
+.s-muted { color: var(--s-muted); }
+.s-body { font-size: 1.02rem; line-height: 1.8; color: var(--s-muted); }
+.s-card {
+  background: var(--s-surface);
+  border-radius: var(--s-radius);
+  border: 1px solid var(--s-line);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -26px color-mix(in srgb, var(--s-primary) 55%, transparent);
+}
+.s-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0 1.6rem; border-radius: 999px;
+  background: var(--s-primary); color: var(--s-bg);
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+  box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--s-primary) 80%, transparent);
+}
+.s-btn:hover { transform: translateY(-1px); }
+.s-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.s-btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0 1.2rem; border-radius: 999px;
+  border: 1px solid var(--s-line); color: var(--s-primary); font-weight: 600; font-size: 0.85rem;
+  background: color-mix(in srgb, var(--s-surface) 70%, transparent);
+}
+.s-btn-ghost:hover { border-color: var(--s-accent); }
+.s-input {
+  width: 100%; min-height: 3rem; padding: 0.7rem 1rem; border-radius: calc(var(--s-radius) * 0.7 + 4px);
+  border: 1px solid var(--s-line); background: var(--s-surface); color: var(--s-text);
+  font-size: 0.95rem; outline: none;
+}
+.s-input:focus { border-color: var(--s-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--s-accent) 18%, transparent); }
+.s-label { display: block; margin-bottom: 0.35rem; font-size: 0.8rem; font-weight: 600; color: var(--s-text); }
+
+/* Section backgrounds */
+.s-bg-base { background: var(--s-bg); }
+.s-bg-alt { background: var(--s-soft); }
+.s-bg-accent { background: var(--s-primary); --s-text: var(--s-bg); --s-muted: color-mix(in srgb, var(--s-bg) 78%, transparent); }
+.s-bg-accent .s-heading { color: var(--s-bg); }
+.s-bg-accent .s-btn { background: var(--s-bg); color: var(--s-primary); }
+.s-bg-dark { background: #111014; --s-text: #f3efe8; --s-muted: #bdb6ad; --s-surface: #1b1a1f; }
+.s-bg-dark .s-heading { color: #f6efe2; }
+
+/* Ambient particles */
+@keyframes s-fall { 0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(540deg); opacity: 0.85; } }
+@keyframes s-rise { 0% { transform: translate3d(0, 20vh, 0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate3d(var(--drift, -20px), -110vh, 0); opacity: 0; } }
+@keyframes s-twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes s-drift { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(14px, -18px, 0) rotate(12deg); } }
+@keyframes s-wave { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes s-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes s-pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--s-accent) 45%, transparent); } 100% { box-shadow: 0 0 0 18px transparent; } }
+
+.s-particle { position: absolute; top: 0; pointer-events: none; will-change: transform; }
+.s-shimmer-text {
+  background: linear-gradient(100deg, var(--s-primary) 30%, var(--s-accent) 50%, var(--s-primary) 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: s-shimmer 6s linear infinite;
+}
+.s-pulse { animation: s-pulse-ring 2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-root *, .site-root *::before, .site-root *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .s-particle { display: none; }
+}
+
+/* ====================================================================
+   Interactive 3D (templates with 3D effects on)
+   ==================================================================== */
+/* Cards: tilt to the pointer / finger, lift with a shine, sway when idle, bounce on tap. */
+.s-tilt-wrap { perspective: 900px; }
+.s-tilt {
+  position: relative; height: 100%; transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--lift, 0px));
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s;
+}
+.s-tilt > * { transform-style: preserve-3d; }
+.s-tilt.is-active { --lift: 26px; filter: drop-shadow(0 26px 28px color-mix(in srgb, var(--s-primary) 28%, transparent)); }
+.s-tilt-idle:not(.is-active) { animation: s-card-idle 8s ease-in-out infinite; animation-delay: var(--idle-delay, 0s); }
+@keyframes s-card-idle { 0%, 100% { rotate: y -3.5deg; translate: 0 0; } 50% { rotate: y 3.5deg; translate: 0 -5px; } }
+.s-tilt.s-tap { animation: s-tap .6s cubic-bezier(.2,.8,.2,1.4); }
+@keyframes s-tap { 0% { scale: 1; } 30% { scale: .95; rotate: x 6deg; } 65% { scale: 1.035; rotate: x -3deg; } 100% { scale: 1; rotate: x 0deg; } }
+.s-tilt-glare {
+  pointer-events: none; position: absolute; inset: 0; border-radius: var(--s-radius); z-index: 2; mix-blend-mode: soft-light;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / .7), transparent 50%);
+  opacity: 0; transition: opacity .4s;
+}
+.s-tilt.is-active .s-tilt-glare { opacity: 1; }
+/* parts that float above a tilted card */
+.s-tilt .s-pop { transform: translateZ(40px); }
+.s-tilt .s-pop-sm { transform: translateZ(20px); }
+
+/* Hero: content and decoration move at different depths with the pointer (or phone tilt). */
+.s-hero3d { perspective: 1200px; }
+.s-hero3d .s-layer-front { transform: rotateX(calc(var(--hy, 0) * -7deg)) rotateY(calc(var(--hx, 0) * 9deg)); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.s-hero3d .s-layer-back { translate: calc(var(--hx, 0) * -22px) calc(var(--hy, 0) * -16px); transition: translate .8s cubic-bezier(.2,.7,.2,1); }
+.s-hero3d .s-layer-front .s-heading { transform: translateZ(50px); }
+.s-hero3d .s-layer-front .s-btn { transform: translateZ(70px); }
+.s-hero-in { animation: s-hero-in 1.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes s-hero-in { from { opacity: 0; translate: 0 50px; rotate: x 28deg; } to { opacity: 1; translate: 0 0; rotate: x 0deg; } }
+
+/* Small interactive bits */
+.s-swatch { transition: transform .5s cubic-bezier(.2,.8,.2,1.4); }
+.s-swatch:hover { transform: translateY(-6px) rotateY(180deg) scale(1.15); }
+.s-spin-hover { transition: transform .8s cubic-bezier(.2,.8,.2,1.2); }
+.s-spin-hover:hover { transform: rotateY(360deg) scale(1.1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .s-tilt, .s-hero3d .s-layer-front, .s-hero3d .s-layer-back { transform: none !important; translate: none !important; animation: none !important; }
+}

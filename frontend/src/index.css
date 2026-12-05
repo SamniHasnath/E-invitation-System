@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   InviteAura design tokens — warm ivory, rust-maroon and gold (wedding-card look), light + dark.
+   Utilities (bg-brand, text-cocoa, …) read these CSS variables, so the
+   whole UI switches theme by toggling the `dark` class on <html>.
+   Token names are semantic:
+     ivory = page background      surface = cards / panels
+     beige = borders, soft fills  cocoa   = main text
+     brand = maroon actions       on-brand = text on maroon
+   ------------------------------------------------------------------ */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.force-light, .force-light *)));
+
+@theme {
+  --color-ivory: #fbf6ee;
+  --color-surface: #fffdf8;
+  --color-beige: #eadfcb;
+  --color-beige-dark: #d9c7a8;
+  --color-cocoa: #3b1d14;
+  --color-cocoa-light: #5c3a2c;
+  --color-muted: #8a7262;
+  --color-gold: #b8894d;
+  --color-gold-dark: #8f6a35;
+  --color-rose: #a8553a;
+  --color-rose-dark: #7b2d0e;
+  --color-brand: #7b2d0e;
+  --color-brand-hover: #5e2009;
+  --color-on-brand: #fffaf2;
+  --color-danger: #b3261e;
+  --color-success: #4e7d52;
+
+  /* Clean sans-serif for UI text, elegant serif for headings (wedding-card look).
+     Invitation websites keep their own template fonts. */
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+
+  --shadow-soft: 0 1px 2px rgb(59 29 20 / 0.05), 0 10px 28px -14px rgb(59 29 20 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(59 29 20 / 0.06), 0 28px 56px -26px rgb(59 29 20 / 0.35);
+
+  /* Chart colours (validated with the dataviz palette validator, light + dark):
+     accepted / maybe / declined / pending, single-series. */
+  --color-viz-accepted: #008a17;
+  --color-viz-maybe: #257de0;
+  --color-viz-declined: #ec4647;
+  --color-viz-pending: #6a4ce2;
+  --color-viz-series: #257de0;
+
+  /* InviteAura motion: soft glow, drifting orbs, shimmer sweep. */
+  --animate-aura-pulse: aura-pulse 3.2s ease-in-out infinite;
+  --animate-orb-drift: orb-drift 18s ease-in-out infinite;
+  --animate-orb-drift-slow: orb-drift 26s ease-in-out infinite reverse;
+  --animate-shimmer: shimmer 2.4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes aura-pulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.92); }
+    50% { opacity: 0.85; transform: scale(1.12); }
+  }
+  @keyframes orb-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(6%, -8%, 0) scale(1.08); }
+    66% { transform: translate3d(-5%, 6%, 0) scale(0.95); }
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-120%) skewX(-20deg); }
+    60%, 100% { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Dark theme: deep maroon-black surfaces, warm light text, brighter maroon actions. */
+.dark {
+  color-scheme: dark;
+  --color-ivory: #17100c;
+  --color-surface: #211712;
+  --color-beige: #3a2a20;
+  --color-beige-dark: #4a372b;
+  --color-cocoa: #f6ece0;
+  --color-cocoa-light: #e0cfbd;
+  --color-muted: #b09a86;
+  --color-gold: #d4a865;
+  --color-gold-dark: #e2bc7f;
+  --color-rose: #d27a5c;
+  --color-rose-dark: #e39a7f;
+  --color-brand: #a9442a;
+  --color-brand-hover: #c0553a;
+  --color-on-brand: #fffaf2;
+  --color-danger: #f0897f;
+  --color-success: #8cc191;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 28px -14px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.4), 0 28px 56px -26px rgb(0 0 0 / 0.75);
+  --color-viz-accepted: #0aac23;
+  --color-viz-maybe: #338ced;
+  --color-viz-declined: #eb6263;
+  --color-viz-pending: #9887ef;
+  --color-viz-series: #338ced;
+}
+
+/* Guest invitation pages always use the light palette: the invitation's own
+   colours decide the look there, not the site theme. */
+.force-light {
+  color-scheme: light;
+  --color-ivory: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-beige: #e9ebf0;
+  --color-beige-dark: #d5d9e0;
+  --color-cocoa: #2f3542;
+  --color-cocoa-light: #4b5260;
+  --color-muted: #8a8f98;
+  --color-gold: #7a1f2e;
+  --color-gold-dark: #63172a;
+  --color-rose: #a33a4d;
+  --color-rose-dark: #7a1f2e;
+  --color-brand: #7a1f2e;
+  --color-brand-hover: #63172a;
+  --color-on-brand: #ffffff;
+  --color-danger: #b3261e;
+  --color-success: #4e7d52;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-cocoa transition-colors duration-200;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-gold) 30%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  /* People who ask their OS for less motion get a calm, static UI everywhere. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Thin paper-grain texture for brand panels (pure CSS, no image request). */
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.06), transparent 40%),
+      radial-gradient(circle at 80% 85%, rgb(185 154 112 / 0.12), transparent 45%);
+  }
+  /* A light sweep across an element on hover (buttons, template cards). */
+  .shimmer-on-hover {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer-on-hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+  }
+  .shimmer-on-hover:hover::after {
+    animation: shimmer 1.1s ease-out 1;
+  }
+}
