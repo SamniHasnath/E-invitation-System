@@ -20,7 +20,7 @@ export type RequestInput = Partial<{
   photoPreferences: string | null; details: RequestDetails;
 }>;
 export type EventInput = Partial<Pick<EventItem, 'title' | 'hostNames' | 'message' | 'eventDate' | 'endDate' | 'venue' | 'venueAddress' | 'mapUrl' | 'dressCode' | 'rsvpDeadline' | 'status'>>;
-export type GuestInput = Partial<Pick<Guest, 'name' | 'email' | 'phone' | 'groupName' | 'partySize' | 'notes' | 'rsvpStatus' | 'attendingCount' | 'dietary'>>;
+export type GuestInput = Partial<Pick<Guest, 'name' | 'email' | 'phone' | 'companyName' | 'jobTitle' | 'groupName' | 'partySize' | 'notes' | 'tableNumber' | 'rsvpStatus' | 'attendingCount' | 'dietary'>>;
 export type InvitationInput = Partial<{
   values: Record<string, unknown>; theme: Partial<SiteTheme>; sectionOverrides: Record<string, { hidden: boolean }>; settings: Partial<InvitationSettings>; slug: string;
 }>;

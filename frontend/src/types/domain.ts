@@ -11,7 +11,7 @@ export type MediaScope = 'TEMPLATE' | 'LIBRARY' | 'EVENT' | 'PROFILE';
 
 export type SectionType =
   | 'OPENING' | 'HERO' | 'INTRO' | 'COUNTDOWN' | 'STORY' | 'GALLERY' | 'EVENT_DETAILS' | 'SCHEDULE'
-  | 'SPEAKERS' | 'LOCATION' | 'DRESS_CODE' | 'GIFTS' | 'RSVP' | 'FAQ' | 'CONTACT' | 'FOOTER';
+  | 'SPEAKERS' | 'SPONSORS' | 'LOCATION' | 'DRESS_CODE' | 'GIFTS' | 'RSVP' | 'FAQ' | 'CONTACT' | 'FOOTER' | 'MUSIC' | 'WISHES';
 export type FieldType = 'TEXT' | 'TEXTAREA' | 'DATE' | 'TIME' | 'DATETIME' | 'IMAGE' | 'GALLERY' | 'URL' | 'NUMBER' | 'SELECT' | 'COLOR' | 'EMAIL' | 'PHONE' | 'LIST';
 
 export interface Category {
@@ -235,6 +235,8 @@ export interface Guest {
   name: string;
   email: string | null;
   phone: string | null;
+  companyName: string | null;
+  jobTitle: string | null;
   groupName: string | null;
   partySize: number;
   rsvpStatus: RsvpStatus;
@@ -242,6 +244,7 @@ export interface Guest {
   dietary: string | null;
   rsvpMessage: string | null;
   notes: string | null;
+  tableNumber: string | null;
   source: RsvpSource;
   sentAt: string | null;
   invitationOpenedAt: string | null;
@@ -326,8 +329,9 @@ export const SOURCE_LABELS: Record<RsvpSource, string> = { GUEST_LINK: 'Personal
 
 export const SECTION_LABELS: Record<SectionType, string> = {
   OPENING: 'Opening screen', HERO: 'Hero', INTRO: 'Introduction', COUNTDOWN: 'Countdown', STORY: 'Story', GALLERY: 'Gallery',
-  EVENT_DETAILS: 'Event details', SCHEDULE: 'Schedule / timeline', SPEAKERS: 'Speakers', LOCATION: 'Location & map', DRESS_CODE: 'Dress code',
+  EVENT_DETAILS: 'Event details', SCHEDULE: 'Schedule / timeline', SPEAKERS: 'Speakers', SPONSORS: 'Sponsors & partners', LOCATION: 'Location & map', DRESS_CODE: 'Dress code',
   GIFTS: 'Gifts', RSVP: 'RSVP', FAQ: 'Questions & answers', CONTACT: 'Contact', FOOTER: 'Footer',
+  MUSIC: 'Music / song', WISHES: 'Wishes wall',
 };
 export const FIELD_TYPE_LABELS: Record<FieldType, string> = {
   TEXT: 'Text', TEXTAREA: 'Long text', DATE: 'Date', TIME: 'Time', DATETIME: 'Date & time', IMAGE: 'Image', GALLERY: 'Image gallery',

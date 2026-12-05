@@ -46,6 +46,8 @@ export function parseGuestCsv(text: string): { guests: GuestInput[]; errors: str
   if (nameI < 0) return parseGuestLines(text);
   const emailI = col('email', 'e-mail');
   const phoneI = col('phone', 'mobile', 'phone number');
+  const companyI = col('company', 'company name', 'organization', 'organisation');
+  const jobI = col('job title', 'job designation', 'designation', 'role');
   const groupI = col('group', 'side', 'table');
   const sizeI = col('party size', 'party', 'size', 'guests', 'seats');
   const guests: GuestInput[] = [];
@@ -58,15 +60,15 @@ export function parseGuestCsv(text: string): { guests: GuestInput[]; errors: str
     if (!name) return errors.push(`Row ${i + 2}: missing name`);
     if (email && validateEmail(email)) return errors.push(`Row ${i + 2}: “${email}” isn’t a valid email`);
     if (!Number.isInteger(size) || size < 1 || size > 20) return errors.push(`Row ${i + 2}: party size must be 1–20`);
-    guests.push({ name, email: email || null, phone: phoneI >= 0 ? c[phoneI] || null : null, groupName: groupI >= 0 ? c[groupI] || null : null, partySize: size });
+    guests.push({ name, email: email || null, phone: phoneI >= 0 ? c[phoneI] || null : null, ...(companyI >= 0 ? { companyName: c[companyI] || null } : {}), ...(jobI >= 0 ? { jobTitle: c[jobI] || null } : {}), groupName: groupI >= 0 ? c[groupI] || null : null, partySize: size });
   });
   return { guests, errors };
 }
 
 function exportCsv(guests: Guest[], name: string) {
   const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [['Name', 'Email', 'Phone', 'Group', 'Party size', 'RSVP', 'Attending', 'Dietary', 'Message', 'Invitation', 'Responded'].map(esc).join(',')]
-    .concat(guests.map((g) => [g.name, g.email, g.phone, g.groupName, g.partySize, RSVP_LABELS[g.rsvpStatus], g.attendingCount, g.dietary, g.rsvpMessage, GUEST_INVITE_LABELS[g.invitationStatus], g.respondedAt ? formatDate(g.respondedAt) : ''].map(esc).join(',')));
+  const lines = [['Name', 'Email', 'Phone', 'Company', 'Job title', 'Group', 'Party size', 'Table', 'RSVP', 'Attending', 'Dietary', 'Message', 'Invitation', 'Responded'].map(esc).join(',')]
+    .concat(guests.map((g) => [g.name, g.email, g.phone, g.companyName, g.jobTitle, g.groupName, g.partySize, g.tableNumber, RSVP_LABELS[g.rsvpStatus], g.attendingCount, g.dietary, g.rsvpMessage, GUEST_INVITE_LABELS[g.invitationStatus], g.respondedAt ? formatDate(g.respondedAt) : ''].map(esc).join(',')));
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
   a.download = `${name.replace(/[^\w-]+/g, '-')}-guests.csv`;
@@ -92,7 +94,7 @@ export function GuestsManager({ eventId, eventTitle = 'event', hasWebsite }: { e
   const shown = useMemo(
     () => list.filter((g) =>
       (!rsvp || g.rsvpStatus === rsvp) && (!inviteStatus || g.invitationStatus === inviteStatus) && (!group || (group === '__none' ? !g.groupName : g.groupName === group)) &&
-      `${g.name} ${g.email ?? ''} ${g.phone ?? ''}`.toLowerCase().includes(q.toLowerCase())),
+      `${g.name} ${g.email ?? ''} ${g.phone ?? ''} ${g.companyName ?? ''} ${g.jobTitle ?? ''}`.toLowerCase().includes(q.toLowerCase())),
     [list, q, rsvp, inviteStatus, group],
   );
   const replace = (g: Guest) => setGuests(list.map((x) => (x.id === g.id ? g : x)));
@@ -183,9 +185,10 @@ export function GuestsManager({ eventId, eventTitle = 'event', hasWebsite }: { e
                     <td className="px-4 py-3">
                       <p className="font-medium text-cocoa">{g.name}</p>
                       <p className="text-xs text-muted">{[g.email, g.phone].filter(Boolean).join(' · ') || '—'}</p>
+                      {(g.companyName || g.jobTitle) && <p className="text-xs text-muted">{[g.jobTitle, g.companyName].filter(Boolean).join(' · ')}</p>}
                       {g.source === 'OPEN_RSVP' && <p className="text-[11px] text-gold-dark">{SOURCE_LABELS.OPEN_RSVP}</p>}
                     </td>
-                    <td className="px-4 py-3 text-cocoa-light">{g.groupName ?? '—'}<p className="text-xs text-muted">{g.partySize} {g.partySize === 1 ? 'seat' : 'seats'}</p></td>
+                    <td className="px-4 py-3 text-cocoa-light">{g.groupName ?? '—'}<p className="text-xs text-muted">{g.partySize} {g.partySize === 1 ? 'seat' : 'seats'}{g.tableNumber ? ` · Table ${g.tableNumber}` : ''}</p></td>
                     <td className="px-4 py-3"><StatusBadge kind="guest" status={g.invitationStatus} />{g.invitationOpenedAt && <p className="mt-1 text-[11px] text-muted">Opened {formatDate(g.invitationOpenedAt)}</p>}</td>
                     <td className="px-4 py-3">
                       <span className="inline-flex items-center gap-1"><StatusBadge kind="rsvp" status={g.rsvpStatus} />{g.rsvpStatus === 'ACCEPTED' && g.attendingCount ? <span className="text-xs text-muted">× {g.attendingCount}</span> : null}</span>
@@ -271,7 +274,7 @@ function IconBtn({ label, onClick, children, danger, disabled }: { label: string
 
 function GuestFormModal({ state, groups, onClose, onSave }: { state: Editing; groups: string[]; onClose: () => void; onSave: (g: GuestInput) => Promise<void> }) {
   const g = state?.mode === 'edit' ? state.guest : null;
-  const blank = { name: '', email: '', phone: '', groupName: '', partySize: '1', notes: '', rsvpStatus: 'PENDING' as RsvpStatus, attendingCount: '1', dietary: '' };
+  const blank = { name: '', email: '', phone: '', companyName: '', jobTitle: '', groupName: '', partySize: '1', notes: '', tableNumber: '', rsvpStatus: 'PENDING' as RsvpStatus, attendingCount: '1', dietary: '' };
   const [form, setForm] = useState(blank);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -282,7 +285,7 @@ function GuestFormModal({ state, groups, onClose, onSave }: { state: Editing; gr
     setLastKey(key);
     setErrors({});
     setForm(g ? {
-      name: g.name, email: g.email ?? '', phone: g.phone ?? '', groupName: g.groupName ?? '', partySize: String(g.partySize), notes: g.notes ?? '',
+      name: g.name, email: g.email ?? '', phone: g.phone ?? '', companyName: g.companyName ?? '', jobTitle: g.jobTitle ?? '', groupName: g.groupName ?? '', partySize: String(g.partySize), notes: g.notes ?? '', tableNumber: g.tableNumber ?? '',
       rsvpStatus: g.rsvpStatus, attendingCount: String(g.attendingCount ?? g.partySize), dietary: g.dietary ?? '',
     } : blank);
   }
@@ -296,7 +299,7 @@ function GuestFormModal({ state, groups, onClose, onSave }: { state: Editing; gr
     if (Object.keys(errs).length) return;
     setBusy(true);
     try {
-      const input: GuestInput = { name: form.name.trim(), email: form.email.trim() || null, phone: form.phone.trim() || null, groupName: form.groupName.trim() || null, partySize: Number(form.partySize), notes: form.notes.trim() || null };
+      const input: GuestInput = { name: form.name.trim(), email: form.email.trim() || null, phone: form.phone.trim() || null, companyName: form.companyName.trim() || null, jobTitle: form.jobTitle.trim() || null, groupName: form.groupName.trim() || null, partySize: Number(form.partySize), notes: form.notes.trim() || null, tableNumber: form.tableNumber.trim() || null };
       if (g) Object.assign(input, { rsvpStatus: form.rsvpStatus, attendingCount: form.rsvpStatus === 'ACCEPTED' ? Number(form.attendingCount) : null, dietary: form.dietary.trim() || null });
       await onSave(input);
       onClose();
@@ -319,6 +322,10 @@ function GuestFormModal({ state, groups, onClose, onSave }: { state: Editing; gr
           <TextField label="Phone (optional)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Company / organization (optional)" value={form.companyName} onChange={(e) => setForm({ ...form, companyName: e.target.value })} maxLength={100} />
+          <TextField label="Job designation (optional)" value={form.jobTitle} onChange={(e) => setForm({ ...form, jobTitle: e.target.value })} maxLength={100} />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="Group (optional)" value={form.groupName} onChange={(e) => setForm({ ...form, groupName: e.target.value })} list="guest-groups" placeholder="Bride’s family" maxLength={60} />
           <datalist id="guest-groups">{groups.map((x) => <option key={x} value={x} />)}</datalist>
           <Select label="Invitation admits" value={form.partySize} onChange={(e) => setForm({ ...form, partySize: e.target.value })}>
@@ -338,7 +345,8 @@ function GuestFormModal({ state, groups, onClose, onSave }: { state: Editing; gr
             <TextField className="sm:col-span-2" label="Dietary requirements" value={form.dietary} onChange={(e) => setForm({ ...form, dietary: e.target.value })} maxLength={300} />
           </div>
         )}
-        <TextField label="Private note (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="e.g. table 4" maxLength={300} />
+        <TextField label="Table number (optional)" value={form.tableNumber} onChange={(e) => setForm({ ...form, tableNumber: e.target.value })} placeholder="e.g. 4 or Rose table" maxLength={20} hint="Shown to this guest on their personal invitation." />
+        <TextField label="Private note (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Only you can see this" maxLength={300} />
         <div className="flex justify-end gap-3 pt-2">
           <Button variant="secondary" onClick={onClose}>Cancel</Button>
           <Button type="submit" loading={busy}>{g ? 'Save' : 'Add guest'}</Button>
