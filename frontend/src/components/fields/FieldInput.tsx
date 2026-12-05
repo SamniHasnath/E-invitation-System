@@ -19,7 +19,7 @@ export interface FieldDef {
 const input = 'w-full rounded-xl border bg-surface px-4 text-[15px] text-cocoa outline-none transition-colors placeholder:text-muted/60 focus:border-gold focus:ring-4 focus:ring-gold/15';
 const border = (e?: string) => (e ? 'border-danger/70' : 'border-beige');
 
-type Item = { time?: string; title?: string; subtitle?: string; description?: string; image?: string };
+type Item = { time?: string; endTime?: string; title?: string; subtitle?: string; description?: string; image?: string; url?: string; icon?: string };
 
 /** Renders the right editor for a template field definition. Value is the raw JSON value. */
 export function FieldInput({ field, value, onChange, error, images, openRequest = 0 }: {
@@ -99,7 +99,7 @@ export function FieldInput({ field, value, onChange, error, images, openRequest 
       break;
     }
     case 'LIST':
-      control = <ListEditor items={Array.isArray(value) ? (value as Item[]) : []} onChange={onChange} images={images} speakers={field.key === 'speakers'} />;
+      control = <ListEditor items={Array.isArray(value) ? (value as Item[]) : []} onChange={onChange} images={images} kind={field.key === 'speakers' ? 'speakers' : field.key === 'sponsors' ? 'sponsors' : field.key === 'schedule' ? 'schedule' : field.key === 'socialLinks' ? 'links' : 'items'} />;
       break;
     default:
       control = (
@@ -120,7 +120,9 @@ export function FieldInput({ field, value, onChange, error, images, openRequest 
   );
 }
 
-function ListEditor({ items, onChange, images, speakers }: { items: Item[]; onChange: (v: unknown) => void; images?: ImageSource; speakers: boolean }) {
+function ListEditor({ items, onChange, images, kind }: { items: Item[]; onChange: (v: unknown) => void; images?: ImageSource; kind: 'speakers' | 'sponsors' | 'schedule' | 'links' | 'items' }) {
+  const people = kind === 'speakers';
+  const sponsors = kind === 'sponsors';
   const set = (i: number, patch: Partial<Item>) => onChange(items.map((it, j) => (j === i ? { ...it, ...patch } : it)));
   const move = (i: number, d: number) => {
     const next = [...items];
@@ -134,16 +136,19 @@ function ListEditor({ items, onChange, images, speakers }: { items: Item[]; onCh
       {items.map((it, i) => (
         <div key={i} className="rounded-xl border border-beige bg-ivory/40 p-3">
           <div className="grid gap-2 sm:grid-cols-[110px_1fr]">
-            {speakers ? <input aria-label="Role" placeholder="Role" value={it.subtitle ?? ''} onChange={(e) => set(i, { subtitle: e.target.value })} className={small} />
+            {people || sponsors || kind === 'schedule'
+              ? <input aria-label={people ? 'Role' : sponsors ? 'Sponsor level' : 'Speaker'} placeholder={people ? 'Role / designation' : sponsors ? 'Level (Platinum, Gold…)': 'Speaker (optional)'} value={it.subtitle ?? ''} onChange={(e) => set(i, { subtitle: e.target.value })} className={small} />
+              : kind === 'links' ? <input aria-label="Platform" placeholder="Platform (e.g. LinkedIn)" value={it.subtitle ?? ''} onChange={(e) => set(i, { subtitle: e.target.value })} className={small} />
               : <input aria-label="Time" placeholder="Time" value={it.time ?? ''} onChange={(e) => set(i, { time: e.target.value })} className={small} />}
-            <input aria-label={speakers ? 'Name' : 'Title'} placeholder={speakers ? 'Name' : 'Title'} value={it.title ?? ''} onChange={(e) => set(i, { title: e.target.value })} className={small} />
+            <input aria-label={people ? 'Name' : sponsors ? 'Company name' : kind === 'links' ? 'Platform name' : 'Title'} placeholder={people ? 'Full name' : sponsors ? 'Company name' : kind === 'links' ? 'Social platform' : 'Title'} value={it.title ?? ''} onChange={(e) => set(i, { title: e.target.value })} className={small} />
           </div>
           <textarea aria-label="Description" placeholder="Description (optional)" value={it.description ?? ''} onChange={(e) => set(i, { description: e.target.value })} className="mt-2 min-h-[56px] w-full rounded-lg border border-beige bg-surface px-3 py-2 text-sm text-cocoa outline-none focus:border-gold" />
+          {kind === 'schedule' && <div className="mt-2 grid gap-2 sm:grid-cols-3"><input aria-label="Start time" placeholder="Start time" value={it.time ?? ''} onChange={(e) => set(i, { time: e.target.value })} className={small} /><input aria-label="End time" placeholder="End time (optional)" value={it.endTime ?? ''} onChange={(e) => set(i, { endTime: e.target.value })} className={small} /><input aria-label="Session icon" placeholder="Icon / emoji (optional)" value={it.icon ?? ''} onChange={(e) => set(i, { icon: e.target.value })} className={small} /></div>}
           <div className="mt-2 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              {speakers && images && (
+              {(people || sponsors || kind === 'schedule') && images && (
                 <button type="button" onClick={() => setPickFor(i)} className="flex items-center gap-2 rounded-full border border-beige px-3 py-1 text-xs text-cocoa-light hover:border-gold">
-                  {it.image ? <img src={assetUrl(it.image)} alt="" className="h-5 w-5 rounded-full object-cover" /> : <MoreIcons.Image className="h-3.5 w-3.5" />} Photo
+                  {it.image ? <img src={assetUrl(it.image)} alt="" className="h-5 w-5 rounded-full object-cover" /> : <MoreIcons.Image className="h-3.5 w-3.5" />} {kind === 'schedule' ? 'Session image' : 'Logo / photo'}
                 </button>
               )}
             </div>
@@ -153,10 +158,11 @@ function ListEditor({ items, onChange, images, speakers }: { items: Item[]; onCh
               <button type="button" aria-label="Remove item" onClick={() => onChange(items.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-muted hover:bg-danger/10 hover:text-danger"><MoreIcons.Trash className="h-4 w-4" /></button>
             </div>
           </div>
+          {(people || sponsors || kind === 'links') && <input aria-label={sponsors ? 'Website link' : people ? 'Professional profile link' : 'Social link'} type="url" placeholder="https://… (optional)" value={it.url ?? ''} onChange={(e) => set(i, { url: e.target.value })} className={`${small} mt-2`} />}
         </div>
       ))}
       <button type="button" onClick={() => onChange([...items, {}])} className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-beige-dark py-2.5 text-sm text-cocoa-light hover:border-gold hover:text-cocoa">
-        <Icon.Plus className="h-4 w-4" /> Add {speakers ? 'speaker' : 'item'}
+        <Icon.Plus className="h-4 w-4" /> Add {people ? 'speaker' : sponsors ? 'sponsor / partner' : kind === 'links' ? 'social link' : 'item'}
       </button>
       {images && pickFor !== null && (
         <ImagePicker open onClose={() => setPickFor(null)} source={images} selected={items[pickFor]?.image ? [items[pickFor].image!] : []} onPick={(p) => { set(pickFor, { image: p[0] }); }} />

@@ -7,6 +7,8 @@ import { NikahThumb } from '../../site/nikah/NikahThumb';
 import { SeasideThumb } from '../../site/seaside-promise/SeasideThumb';
 import { MuslimEngagementThumb } from '../../site/muslim-engagement/MuslimEngagementThumb';
 import { NikkahBloomThumb } from '../../site/nikkah-bloom/NikkahBloomThumb';
+import { BirthdayBashThumb } from '../../site/birthday-bash/BirthdayBashThumb';
+import { ThirumanamThumb } from '../../site/thirumanam/ThirumanamThumb';
 
 const SAMPLE: Record<string, [string, string]> = {
   wedding: ['Ayesha & Imran', 'are getting married'],
@@ -23,10 +25,23 @@ const SAMPLE: Record<string, [string, string]> = {
 export function TemplateThumb({ theme: raw, name, category, thumbnailUrl, className = 'aspect-[4/3]' }: { theme: Partial<SiteTheme>; name: string; category?: string | null; thumbnailUrl?: string | null; className?: string }) {
   if (thumbnailUrl) return <img src={assetUrl(thumbnailUrl)} alt="" className={`w-full object-cover ${className}`} />;
   const theme = resolveTheme(raw);
+  if (theme.preset === 'corporate-elegance') return (
+    <div className={`site-root ce-thumb relative w-full overflow-hidden ${className}`} style={{ ...themeVars(theme), background: 'radial-gradient(110% 90% at 72% 32%, #263B61 0, #101B32 38%, #080D18 78%)' }} aria-hidden="true">
+      <div className="ce-stage-fallback"><i /><i /><i /><b /></div>
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+        <span className="ce-category-badge !mb-2 !min-h-0 !px-2 !py-1 !text-[5px]">LEADERSHIP FORUM</span>
+        <span className="text-[6px] uppercase tracking-[.24em] text-white/65">Meridian Group presents</span>
+        <span className="mt-1 max-w-[88%] text-[clamp(14px,4vw,25px)] font-semibold leading-tight text-white">Corporate Innovation Forum</span>
+        <span className="mt-2 text-[6px] uppercase tracking-[.18em] text-[#E8D5AC]">10 June 2027 · Colombo</span>
+      </div>
+    </div>
+  );
   if (theme.preset === 'nikah') return <NikahThumb theme={theme} className={className} />;
   if (theme.preset === 'seaside-promise') return <SeasideThumb theme={theme} className={className} />;
   if (theme.preset === 'muslim-engagement') return <MuslimEngagementThumb theme={theme} className={className} />;
   if (theme.preset === 'nikkah-bloom') return <NikkahBloomThumb theme={theme} className={className} />;
+  if (theme.preset === 'birthday-bash') return <BirthdayBashThumb theme={theme} className={className} />;
+  if (theme.preset === 'thirumanam') return <ThirumanamThumb theme={theme} className={className} />;
   const [title, sub] = SAMPLE[category ?? ''] ?? [name, 'You are invited'];
   const split = theme.heroLayout === 'split';
   const dark = theme.heroLayout === 'fullbleed';
