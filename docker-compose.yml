@@ -1,0 +1,19 @@
+# Optional: local PostgreSQL via Docker (alternative to installing PostgreSQL).
+#   docker compose up -d
+# Then use:
+#   DATABASE_URL="postgresql://vowverse:vowverse_dev@localhost:5432/vowverse?schema=public"
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vowverse
+      POSTGRES_PASSWORD: vowverse_dev
+      POSTGRES_DB: vowverse
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docs/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+volumes:
+  pgdata:
