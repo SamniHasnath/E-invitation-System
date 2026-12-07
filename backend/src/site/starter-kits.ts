@@ -884,7 +884,119 @@ const THIRUMANAM: StarterKit = {
   },
 };
 
-export const DESIGN_KITS: Record<string, StarterKit> = { nikah: NIKAH, 'seaside-promise': SEASIDE_PROMISE, 'muslim-engagement': MUSLIM_ENGAGEMENT, 'nikkah-bloom': NIKKAH_BLOOM, 'corporate-elegance': CORPORATE_ELEGANCE, 'birthday-bash': BIRTHDAY_BASH, thirumanam: THIRUMANAM };
+// =================================================== eternal vows (design: preset 'eternal-vows')
+
+/**
+ * Ultra-realistic 3D wedding pavilion (Three.js + R3F + Drei + GSAP ScrollTrigger + Lenis +
+ * Lottie + tsParticles + CSS 3D Transforms) with automatic anime-style couple portraits.
+ * Rendered by frontend/src/site/eternal-vows when theme preset is 'eternal-vows'.
+ */
+const ETERNAL_VOWS: StarterKit = {
+  fields: [
+    f('brideName', 'Bride’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Aanya', validation: { maxLength: 40 } }),
+    f('groomName', 'Groom’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Rohan', validation: { maxLength: 40 } }),
+    f('brideParents', 'Bride’s parents', 'TEXT', 'Couple', { placeholder: 'Mr. & Mrs. Vikram Perera', validation: { maxLength: 150 } }),
+    f('groomParents', 'Groom’s parents', 'TEXT', 'Couple', { placeholder: 'Mr. & Mrs. Sanjay Fernando', validation: { maxLength: 150 } }),
+    f('bridePortrait', 'Bride portrait (Real or Auto-Anime)', 'IMAGE', 'Anime & Couple Portraits', {
+      helpText: 'Upload a real photo — Auto-Anime turns it into a custom anime portrait for the 3D showcase.',
+    }),
+    f('groomPortrait', 'Groom portrait (Real or Auto-Anime)', 'IMAGE', 'Anime & Couple Portraits', {
+      helpText: 'Upload a real photo — Auto-Anime turns it into a custom anime portrait for the 3D showcase.',
+    }),
+    f('storyImage', 'Couple hero portrait (Real or Auto-Anime)', 'IMAGE', 'Anime & Couple Portraits', {
+      helpText: 'Displayed in the 3D crystal frame and story section.',
+    }),
+    f('message', 'Invitation message', 'TEXTAREA', 'Couple', {
+      defaultValue: 'Two hearts, one timeless promise. With the blessings of our families, we invite you to celebrate the beginning of our forever under a canopy of starlight and sakura.',
+      validation: { maxLength: 600 },
+    }),
+    f('familyMessage', 'Family blessing', 'TEXTAREA', 'Couple', {
+      defaultValue: 'Together with our parents, whose love and guidance brought us to this moment, we warmly welcome you to share our joy.',
+      validation: { maxLength: 400 },
+    }),
+    f('hashtag', 'Wedding hashtag', 'TEXT', 'Couple', { placeholder: '#EternalVows2027', validation: { maxLength: 40 } }),
+    f('story', 'How we met', 'TEXTAREA', 'Our story', { validation: { maxLength: 1500 } }),
+    f('milestones', 'Story milestones', 'LIST', 'Our story', { helpText: 'Time: when (e.g. Autumn 2021). Title, description, and optional photo.', validation: { max: 8 } }),
+    f('eventDate', 'Wedding date & time', 'DATETIME', 'When & where', { isRequired: true, helpText: 'Drives the live 3D countdown' }),
+    f('endDate', 'End time', 'DATETIME', 'When & where'),
+    f('venue', 'Venue name', 'TEXT', 'When & where', { isRequired: true, placeholder: 'Shangri-La Glass Conservatory' }),
+    f('venueAddress', 'Venue address', 'TEXTAREA', 'When & where', { placeholder: '1 Galle Face, Colombo 02, Sri Lanka' }),
+    f('mapUrl', 'Google Maps link', 'URL', 'When & where', { helpText: 'Paste the Google Maps share link' }),
+    f('rsvpDeadline', 'RSVP deadline', 'DATETIME', 'RSVP'),
+    f('events', 'Wedding programme', 'LIST', 'Programme', {
+      helpText: 'Time: “Sat 14 Aug 2027 · 4:30 PM”. Subtitle: “Venue — address”. Lines starting Dress: get an icon.',
+      validation: { max: 8 },
+    }),
+    f('dressCode', 'Dress code', 'TEXT', 'Guest information', { placeholder: 'Black tie · Champagne, plum & ivory' }),
+    f('dressCodeNote', 'Dress code note', 'TEXTAREA', 'Guest information', { validation: { maxLength: 400 } }),
+    f('etiquette', 'Guest etiquette', 'TEXTAREA', 'Guest information', { validation: { maxLength: 500 } }),
+    f('foodNote', 'Dining & hospitality', 'TEXT', 'Guest information', { defaultValue: 'Curated five-course dinner with vegetarian, vegan and halal options.' }),
+    f('specialNotes', 'Arrival & parking', 'TEXTAREA', 'Guest information', { validation: { maxLength: 500 } }),
+    f('coverImage', 'Cover photo (optional)', 'IMAGE', 'Photos', { helpText: 'Shown as fallback if WebGL is unavailable' }),
+    f('gallery', 'Anime & wedding gallery', 'GALLERY', 'Photos', { validation: { max: 24 }, helpText: 'Upload real photos and auto-convert them to anime art' }),
+    f('glbModelUrl', 'Custom Blender GLB model URL (optional)', 'URL', '3D & Motion', { helpText: 'Optional https:// link to a custom .glb/.gltf Blender model' }),
+    f('splineSceneUrl', 'Custom Spline scene URL (optional)', 'URL', '3D & Motion', { helpText: 'Optional https://my.spline.design/... embed URL' }),
+    f('faqs', 'Questions & answers', 'LIST', 'Extras', { helpText: 'Title: question. Description: answer.', validation: { max: 12 } }),
+    f('closingMessage', 'Closing note', 'TEXTAREA', 'Extras', { defaultValue: 'Your presence is the greatest gift we could ever ask for. We cannot wait to celebrate with you.', validation: { maxLength: 400 } }),
+    ...CONTACT,
+  ],
+  sections: [
+    sec('OPENING', { title: '{{brideName}} & {{groomName}}', subtitle: 'You are cordially invited' }),
+    sec('HERO', { title: '{{brideName}} & {{groomName}}', subtitle: 'Invite you to their wedding', config: { showDate: true } }),
+    sec('INTRO', { title: 'The Invitation', subtitle: 'With our families' }),
+    sec('STORY', { title: 'Our Story', subtitle: 'Written in the stars', customerCanHide: true }),
+    sec('SCHEDULE', { title: 'The Celebrations', subtitle: 'Wedding Programme' }),
+    sec('DRESS_CODE', { title: 'Guest Guide', subtitle: 'Attire & Hospitality', customerCanHide: true }),
+    sec('GALLERY', { title: 'Captured Moments', subtitle: 'Anime & Photo Gallery', customerCanHide: true }),
+    sec('LOCATION', { title: 'The Conservatory', subtitle: 'Venue & Directions', config: { showMap: true } }),
+    sec('COUNTDOWN', { title: 'Counting Every Heartbeat', subtitle: 'Until We Say I Do' }),
+    sec('RSVP', { title: 'Kindly Reply', subtitle: 'Reserve Your Seat' }),
+    sec('FAQ', { title: 'Good to Know', customerCanHide: true }),
+    sec('FOOTER', { title: 'Forever Begins', body: '{{closingMessage}}' }),
+  ],
+  sample: {
+    brideName: 'Aanya', groomName: 'Rohan', title: 'Aanya & Rohan’s Wedding', hostNames: 'Aanya & Rohan',
+    brideParents: 'Mr. & Mrs. Vikram Perera', groomParents: 'Mr. & Mrs. Sanjay Fernando',
+    hashtag: '#AanyaAndRohan2027',
+    story: 'What began as a rainy evening conversation over coffee and sketchbooks grew into five unforgettable years of shared adventures, midnight drives, and quiet Sunday mornings. Now, we step into our next chapter together.',
+    milestones: [
+      { time: 'October 2022', title: 'First Rainy Coffee', description: 'Two umbrellas, one tiny café table, and three hours that felt like five minutes.' },
+      { time: 'May 2024', title: 'Kyoto Under Sakura', description: 'Wandering lantern-lit streets beneath cherry blossoms when we knew this was forever.' },
+      { time: 'December 2026', title: 'The Proposal', description: 'Under a canopy of fairy lights by the water, a ring and a tearful yes.' },
+    ],
+    eventDate: '2027-08-14T11:30:00.000Z', endDate: '2027-08-14T18:00:00.000Z', rsvpDeadline: '2027-07-20T18:29:00.000Z',
+    venue: 'Shangri-La Glass Conservatory', venueAddress: '1 Galle Face, Colombo 02, Sri Lanka',
+    events: [
+      { title: 'Welcome High Tea & Portraits', time: 'Fri 13 Aug 2027 · 4:30 PM – 7:00 PM', subtitle: 'Garden Pavilion — 1 Galle Face, Colombo',
+        description: 'An intimate twilight gathering with acoustic strings and custom anime portrait keepsakes.\nDress: Pastel Garden Chic' },
+      { title: 'The Wedding Ceremony', time: 'Sat 14 Aug 2027 · 5:00 PM – 6:30 PM', subtitle: 'Shangri-La Glass Conservatory — Colombo 02',
+        description: 'Vows exchanged beneath the crystal arch as golden hour settles over the skyline.\nDress: Black tie · Champagne, plum & ivory' },
+      { title: 'Starlight Banquet & Waltz', time: 'Sat 14 Aug 2027 · 7:30 PM – 11:30 PM', subtitle: 'Grand Crystal Ballroom — Colombo 02',
+        description: 'Candlelit five-course dining, champagne toasts, and dancing under the chandelier.\nDress: Formal Evening Attire' },
+    ],
+    dressCode: 'Black Tie · Champagne, Plum & Ivory',
+    dressCodeNote: 'Evening gowns, tuxedos, or formal traditional attire in champagne, deep plum, dusty rose, or ivory tones.',
+    etiquette: 'Please arrive 25 minutes prior to the ceremony. We kindly request an unplugged ceremony during the vows.',
+    specialNotes: 'Complimentary valet parking is available at the main conservatory porte-cochère.',
+    faqs: [
+      { title: 'How do the anime portraits work?', description: 'Upload any real photo in the editor and our Auto-Anime Studio converts it into a custom illustrated portrait for your invitation.' },
+      { title: 'Is there valet parking?', description: 'Yes, complimentary valet parking is available at the main entrance from 4:00 PM onwards.' },
+      { title: 'Can I note dietary preferences?', description: 'Yes, please include any allergies or dietary preferences in the RSVP form below.' },
+    ],
+    contactName: 'Kavya (Maid of Honour)', contactPhone: '+94 77 889 4412', contactEmail: 'rsvp@eternalvows.example',
+  },
+};
+
+export const DESIGN_KITS: Record<string, StarterKit> = {
+  nikah: NIKAH,
+  'seaside-promise': SEASIDE_PROMISE,
+  'muslim-engagement': MUSLIM_ENGAGEMENT,
+  'nikkah-bloom': NIKKAH_BLOOM,
+  'corporate-elegance': CORPORATE_ELEGANCE,
+  'birthday-bash': BIRTHDAY_BASH,
+  thirumanam: THIRUMANAM,
+  'eternal-vows': ETERNAL_VOWS,
+};
 
 export const starterKitFor = (categorySlug?: string | null, preset?: string | null): StarterKit =>
   (preset && DESIGN_KITS[preset]) || (categorySlug && STARTER_KITS[categorySlug]) || GENERIC_KIT;

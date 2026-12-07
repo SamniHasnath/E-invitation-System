@@ -43,6 +43,10 @@ type Seed = {
 
 const TEMPLATES: Seed[] = [
   // ------------------------------------------------------------------ wedding
+  { slug: 'eternal-vows', name: 'Eternal Vows', category: 'wedding', style: 'Realistic 3D & Anime Portrait Wedding',
+    description: 'Interactive Three.js crystal & gold-ring pavilion, GSAP scroll choreography, Lenis smooth scroll, Lottie wax-seal envelope, tsParticles sakura petals, and automatic anime-style couple portraits.',
+    theme: { preset: 'eternal-vows', darkMode: true, primary: '#F5E6CC', accent: '#E5A9B4', background: '#0E0B14', surface: '#181322', text: '#F7EFE6', headingFont: 'Cormorant Garamond', bodyFont: 'Montserrat', decoration: 'florals', heroLayout: 'fullbleed', opening: 'envelope', animation: 'rich', radius: 'soft', effects3d: true },
+    settings: { customer: { colors: true, fonts: false }, rsvp: { collectDietary: true, maxPartySize: 10 } } },
   { slug: 'elegant-bloom', name: 'Elegant Bloom', category: 'wedding', style: 'Nikkah Ceremony · 3D Floral',
     description: 'Sheer curtains part on a dusk mosque skyline; an ivory arch card with blush roses rises in 3D, brass lanterns swing and petals drift.',
     theme: { preset: 'nikkah-bloom', primary: '#B4687A', accent: '#C29A4B', background: '#FBF6EE', surface: '#FFFDF8', text: '#5A4434', headingFont: 'Great Vibes', bodyFont: 'Cormorant Garamond', decoration: 'florals', heroLayout: 'arch', opening: 'curtain', animation: 'rich', radius: 'soft', effects3d: true },
