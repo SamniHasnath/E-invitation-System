@@ -9,6 +9,7 @@ import { MuslimEngagementThumb } from '../../site/muslim-engagement/MuslimEngage
 import { NikkahBloomThumb } from '../../site/nikkah-bloom/NikkahBloomThumb';
 import { BirthdayBashThumb } from '../../site/birthday-bash/BirthdayBashThumb';
 import { ThirumanamThumb } from '../../site/thirumanam/ThirumanamThumb';
+import { EternalVowsThumb } from '../../site/eternal-vows/EternalVowsThumb';
 
 const SAMPLE: Record<string, [string, string]> = {
   wedding: ['Ayesha & Imran', 'are getting married'],
@@ -42,6 +43,7 @@ export function TemplateThumb({ theme: raw, name, category, thumbnailUrl, classN
   if (theme.preset === 'nikkah-bloom') return <NikkahBloomThumb theme={theme} className={className} />;
   if (theme.preset === 'birthday-bash') return <BirthdayBashThumb theme={theme} className={className} />;
   if (theme.preset === 'thirumanam') return <ThirumanamThumb theme={theme} className={className} />;
+  if (theme.preset === 'eternal-vows') return <EternalVowsThumb theme={theme} className={className} />;
   const [title, sub] = SAMPLE[category ?? ''] ?? [name, 'You are invited'];
   const split = theme.heroLayout === 'split';
   const dark = theme.heroLayout === 'fullbleed';
