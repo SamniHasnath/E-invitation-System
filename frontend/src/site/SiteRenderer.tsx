@@ -16,6 +16,7 @@ import { MuslimEngagementSite } from './muslim-engagement/MuslimEngagementSite';
 import { NikkahBloomSite } from './nikkah-bloom/NikkahBloomSite';
 import { BirthdayBashSite } from './birthday-bash/BirthdayBashSite';
 import { ThirumanamSite } from './thirumanam/ThirumanamSite';
+import { EternalVowsSite } from './eternal-vows/EternalVowsSite';
 
 const SECTIONS: Record<string, ComponentType<SectionProps>> = {
   HERO: HeroSection, INTRO: IntroSection, COUNTDOWN: CountdownSection, STORY: StorySection, GALLERY: GallerySection,
@@ -47,6 +48,7 @@ export function SiteRenderer(props: SiteRendererProps) {
   if (props.payload.theme?.preset === 'nikkah-bloom') return <NikkahBloomSite {...props} />;
   if (props.payload.theme?.preset === 'birthday-bash') return <BirthdayBashSite {...props} />;
   if (props.payload.theme?.preset === 'thirumanam') return <ThirumanamSite {...props} />;
+  if (props.payload.theme?.preset === 'eternal-vows') return <EternalVowsSite {...props} />;
   return <StandardSite {...props} />;
 }
 

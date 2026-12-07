@@ -11,7 +11,7 @@ export const ANIMATION_LEVELS = ['none', 'subtle', 'rich'] as const;
 export const RADII = ['none', 'soft', 'round'] as const;
 export const PRESETS = [
   'classic', 'floral', 'royal', 'minimal', 'luxury', 'modern', 'beach', 'romantic', 'traditional',
-  'kids', 'neon', 'party', 'silver', 'golden', 'corporate', 'corporate-elegance', 'tech', 'gala', 'nikah', 'seaside-promise', 'muslim-engagement', 'nikkah-bloom', 'birthday-bash', 'thirumanam',
+  'kids', 'neon', 'party', 'silver', 'golden', 'corporate', 'corporate-elegance', 'tech', 'gala', 'nikah', 'noor-e-nikah', 'seaside-promise', 'muslim-engagement', 'nikkah-bloom', 'birthday-bash', 'thirumanam', 'eternal-vows',
 ] as const;
 
 export interface SiteTheme {

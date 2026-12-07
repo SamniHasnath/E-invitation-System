@@ -1,0 +1,80 @@
+.ev-root {
+  --ev-bg: #0e0b14;
+  --ev-surface: #181322;
+  --ev-primary: #f5e6cc;
+  --ev-accent: #e5a9b4;
+  --ev-text: #f7efe6;
+  --ev-muted: rgba(247, 239, 230, 0.68);
+  --ev-line: rgba(245, 230, 204, 0.16);
+  background: var(--ev-bg);
+  color: var(--ev-text);
+  font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  overflow-x: clip;
+}
+
+.ev-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.ev-foil {
+  background: linear-gradient(120deg, #fff4de 0%, #e7c996 35%, #f5b9c5 68%, #fff4de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ev-glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.018));
+  border: 1px solid rgba(245, 230, 204, 0.18);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+/* CSS 3D Transform Portrait Card */
+.ev-3d-stage {
+  perspective: 1400px;
+}
+
+.ev-3d-card {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+  will-change: transform;
+}
+
+.ev-3d-card:hover {
+  transform: rotateY(7deg) rotateX(4deg) translateZ(14px);
+  box-shadow:
+    -16px 28px 65px -15px rgba(0, 0, 0, 0.8),
+    0 0 40px -10px rgba(229, 169, 180, 0.28);
+}
+
+.ev-3d-card-inner {
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+}
+
+/* CSS 3D Envelope Opening */
+.ev-env-perspective {
+  perspective: 1800px;
+}
+
+.ev-env-body {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 40px 90px -20px rgba(0, 0, 0, 0.85),
+    0 0 80px -20px rgba(229, 169, 180, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.ev-env-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.ev-env-sheen {
+  background: linear-gradient(135deg, rgba(245, 230, 204, 0.14) 0%, transparent 45%, rgba(229, 169, 180, 0.1) 100%);
+}
