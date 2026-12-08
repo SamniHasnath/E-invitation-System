@@ -26,6 +26,18 @@ const SAMPLE: Record<string, [string, string]> = {
 export function TemplateThumb({ theme: raw, name, category, thumbnailUrl, className = 'aspect-[4/3]' }: { theme: Partial<SiteTheme>; name: string; category?: string | null; thumbnailUrl?: string | null; className?: string }) {
   if (thumbnailUrl) return <img src={assetUrl(thumbnailUrl)} alt="" className={`w-full object-cover ${className}`} />;
   const theme = resolveTheme(raw);
+  if (theme.preset === 'noor-e-nikah') return (
+    <div className={`relative w-full overflow-hidden ${className}`} aria-hidden="true">
+      <img src="/templates/noor-e-nikah/01_bride_and_groom_hero.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#082d25]/90 via-[#082d25]/15 to-black/5" />
+      <div className="absolute inset-x-3 bottom-3 text-center text-white drop-shadow-md @md:inset-x-5 @md:bottom-5">
+        <span className="text-[6px] uppercase tracking-[.28em] text-[#f2dba5] @md:text-[9px]">NIKAH · WALIMA</span>
+        <p className="mt-1 text-[clamp(14px,4vw,27px)] leading-tight" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>Hana &amp; Zayd</p>
+        <span className="text-[6px] tracking-[.16em] text-white/85 @md:text-[9px]">A FAMILY CELEBRATION · COLOMBO</span>
+      </div>
+      <span className="absolute left-3 top-3 rounded-full border border-[#ead19b]/70 bg-[#103d32]/65 px-2 py-1 text-[6px] tracking-[.16em] text-[#faecc8] @md:left-4 @md:top-4 @md:text-[8px]">EMERALD &amp; CHAMPAGNE</span>
+    </div>
+  );
   if (theme.preset === 'corporate-elegance') return (
     <div className={`site-root ce-thumb relative w-full overflow-hidden ${className}`} style={{ ...themeVars(theme), background: 'radial-gradient(110% 90% at 72% 32%, #263B61 0, #101B32 38%, #080D18 78%)' }} aria-hidden="true">
       <div className="ce-stage-fallback"><i /><i /><i /><b /></div>
