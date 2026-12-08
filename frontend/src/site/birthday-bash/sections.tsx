@@ -510,7 +510,8 @@ export function RsvpSection({ section, onRsvp }: BbSectionProps & { onRsvp?: (in
   const guestName = payload.guest?.name ?? (r.isPreview ? greetingName(payload) : '');
   const table = payload.guest?.tableNumber ?? (r.isPreview ? '4' : null);
   const deadline = payload.rsvp.deadline ? new Date(payload.rsvp.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-  const sub = copy(section, 'subtitle', values, deadline ? `Kindly reply by ${deadline}` : 'Kindly let us know');
+  const subtitle = copy(section, 'subtitle', values, deadline ? `Kindly reply by ${deadline}` : 'Kindly let us know');
+  const sub = deadline ? subtitle.replace(/\b\d{4}-\d{2}-\d{2}(?:T[^\s]+)?/, deadline) : subtitle;
   const personalOnly = !payload.guest && !r.isPreview && !payload.rsvp.allowOpenRsvp;
   const label = (s: string) => CHOICES.find(([k]) => k === s)?.[1] ?? s;
 
@@ -527,6 +528,27 @@ export function RsvpSection({ section, onRsvp }: BbSectionProps & { onRsvp?: (in
             </div>
           )}
           {r.isPreview && <p className="bb-tile-sub mt-2">Preview: guests see their own name, seats and table here. Replies aren’t saved.</p>}
+
+          {d.rsvpDetails.length > 0 && (
+            <div className="bb-rsvp-details" aria-label="Extra RSVP details">
+              {d.rsvpDetails.map((item, i) => (
+                <article className="bb-rsvp-detail" key={`${item.title}-${i}`}>
+                  <span className="bb-rsvp-detail-star" aria-hidden="true">✦</span>
+                  <div>{item.title && <p className="bb-rsvp-detail-title">{item.title}</p>}{item.text && <p className="bb-rsvp-detail-text">{item.text}</p>}</div>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {(d.contactName || d.contactPhone || d.contactEmail) && (
+            <div className="bb-rsvp-contact">
+              <p className="bb-rsvp-contact-label">Questions? {d.contactName ? `Ask ${d.contactName}` : 'Contact the host'}</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {d.contactPhone && <a className="bb-chip" href={`tel:${d.contactPhone.replace(/\s/g, '')}`}><Icon name="phone" className="h-4 w-4" /> {d.contactPhone}</a>}
+                {d.contactEmail && <a className="bb-chip" href={`mailto:${d.contactEmail}`}><Icon name="mail" className="h-4 w-4" /> {d.contactEmail}</a>}
+              </div>
+            </div>
+          )}
 
           {payload.guestLinkInvalid ? (
             <p className="bb-body mt-4">This personal link is no longer valid. Please ask {d.hosts || 'your host'} for a new one.</p>

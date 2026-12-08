@@ -74,6 +74,7 @@ export function buildData(payload: SitePayload) {
     contactName: str(v.contactName).trim(),
     contactPhone: str(v.contactPhone).trim(),
     contactEmail: str(v.contactEmail).trim(),
+    rsvpDetails: list(v.rsvpDetails).map((item) => ({ title: str(item.title).trim(), text: str(item.description).trim() })).filter((item) => item.title || item.text),
   };
 }
 

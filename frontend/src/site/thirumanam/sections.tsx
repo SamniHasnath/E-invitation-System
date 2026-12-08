@@ -153,7 +153,38 @@ export function IntroSection({ section }: TmSectionProps) {
           </article>
         </Tilt>
       </div>
+      <div className="tm-couple-profiles-wrap">
+        <div className="tm-reveal tm-couple-profile-heading">
+          <p className="tm-kicker">Two lives, one celebration</p>
+          <h3 className="tm-h2">Meet the couple</h3>
+          <Kolam className="mx-auto mt-3 w-36" />
+        </div>
+        <div className="tm-couple-profiles">
+          <CoupleProfile role="Bride" name={d.bride} profession={d.brideProfession} family={d.brideParents} photo={d.bridePortrait} photoField="bridePortrait" />
+          <div className="tm-profile-join" aria-hidden="true"><Lotus className="w-12" /><span>together</span></div>
+          <CoupleProfile role="Groom" name={d.groom} profession={d.groomProfession} family={d.groomParents} photo={d.groomPortrait} photoField="groomPortrait" />
+        </div>
+      </div>
     </Shell>
+  );
+}
+
+function CoupleProfile({ role, name, profession, family, photo, photoField }: { role: string; name: string; profession: string; family: string; photo: string; photoField: string }) {
+  return (
+    <Tilt max={7} className="tm-reveal tm-profile-tilt">
+      <article className="tm-card tm-profile-card">
+        <div className="tm-profile-photo">
+          {photo ? <img src={photo} alt={`${name}, ${role.toLowerCase()}`} /> : <div className="tm-profile-placeholder" aria-label={`${role} portrait not added`}><span>{name.charAt(0).toUpperCase()}</span><AddPhotoButton field={photoField} label={`Add ${role.toLowerCase()} photo`} /></div>}
+          <span className="tm-profile-role">{role}</span>
+        </div>
+        <div className="tm-profile-copy">
+          <h4 className="tm-script-name">{name}</h4>
+          {profession && <p className="tm-profile-profession">{profession}</p>}
+          {family && <p className="tm-small">{family}</p>}
+          {photo && <AddPhotoButton field={photoField} label={`Change ${role.toLowerCase()} photo`} className="tm-profile-edit" />}
+        </div>
+      </article>
+    </Tilt>
   );
 }
 
