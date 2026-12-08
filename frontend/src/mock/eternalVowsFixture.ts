@@ -155,7 +155,8 @@ export function createEternalVowsTemplate(weddingCategory: { id: string; slug: s
   const detail = {
     ...summary,
     customization: { colors: true, fonts: false, sections: true },
-    editableFields: FIELDS.length,
+    // same shape the real API returns (templates.service → editableFields)
+    editableFields: FIELDS.map((f) => ({ key: f.key, label: f.label, type: f.type, groupName: f.groupName ?? null, isRequired: f.isRequired ?? false })),
     sections: SECTIONS,
     fields: FIELDS,
     preview,

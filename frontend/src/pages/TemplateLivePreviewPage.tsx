@@ -66,7 +66,7 @@ export function TemplateLivePreviewPage() {
             <div className="grid gap-4 text-sm sm:grid-cols-[1fr_1fr_auto] sm:items-center">
               <div className="rounded-2xl bg-surface p-4">
                 <p className="font-medium text-cocoa">You can personalise</p>
-                <p className="mt-1 text-muted">{data.editableFields.map((f) => f.label).join(' · ') || 'Text and photos'}</p>
+                <p className="mt-1 text-muted">{(Array.isArray(data.editableFields) ? data.editableFields : []).map((f) => f.label).join(' · ') || 'Text and photos'}</p>
               </div>
               <div className="rounded-2xl bg-surface p-4">
                 <p className="font-medium text-cocoa">Design options</p>
