@@ -13,7 +13,8 @@
  */
 import { useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { resolveTheme } from '../theme';
+import { resolveTheme, str } from '../theme';
+import { WeddingMusicPlayer } from '../shared/WeddingMusicPlayer';
 import type { RsvpInput, SitePayload } from '../types';
 import { NbContext, buildData } from './data';
 import { Curtain, HangingLantern, RoseSpray, SPRAY_SMALL } from './art';
@@ -106,6 +107,13 @@ export function NikkahBloomSite({ payload, embedded = false, onRsvp, openingStor
     <NbContext.Provider value={{ d, payload, values: payload.values, embedded, calm, rose: theme.primary }}>
       <div className={`nb-root ${calm ? 'nb-calm' : ''}`} style={rootStyle} data-preset="nikkah-bloom">
         {embedded ? <div ref={scrollRef} className="h-full overflow-x-hidden overflow-y-auto">{content}</div> : content}
+        {!embedded && (
+          <WeddingMusicPlayer
+            musicUrl={str(payload.values.musicUrl)}
+            style="sufi-strings"
+            accentColor={theme.accent}
+          />
+        )}
 
         {payload.sections.some((s) => s.type === 'RSVP') && payload.rsvp.open && opened && pastHero && (
           <button type="button" onClick={() => scrollTo('[data-nb="rsvp"]')} className={`nb-btn ${embedded ? 'absolute' : 'fixed'} right-4 bottom-4 z-40`}>

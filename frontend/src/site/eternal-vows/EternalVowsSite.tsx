@@ -20,6 +20,7 @@ import { assetUrl } from '../../services/api/domain';
 import { SiteContext, useReduced } from '../SiteContext';
 import { AddPhotoButton, useCanAdd } from '../SiteEdit';
 import { useRsvpForm } from '../shared/useRsvpForm';
+import { WeddingMusicPlayer, type WeddingMusicStyle } from '../shared/WeddingMusicPlayer';
 import { longDate, resolveTheme, str, timeOf } from '../theme';
 
 type ListItem = { time?: string; title?: string; subtitle?: string; description?: string };
@@ -151,6 +152,7 @@ export function EternalVowsSite({
   const alreadyOpened =
     !!openingStorageKey && typeof sessionStorage !== 'undefined' && sessionStorage.getItem(openingStorageKey) === '1';
   const [opened, setOpened] = useState(!showOpening || !opening || theme.opening === 'none' || alreadyOpened);
+  const [musicSignal, setMusicSignal] = useState(0);
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   const bride = str(values.brideName) || 'Aanya';
@@ -160,11 +162,13 @@ export function EternalVowsSite({
   const venueAddress = str(values.venueAddress);
   const mapUrl = str(values.mapUrl);
   const hashtag = str(values.hashtag);
-  const bridePortrait = str(values.bridePortrait);
-  const groomPortrait = str(values.groomPortrait);
-  const storyImage = str(values.storyImage);
+  const bridePortrait = str(values.bridePortrait) || '/templates/noor-e-nikah/03_bride_portrait.jpg';
+  const groomPortrait = str(values.groomPortrait) || '/templates/noor-e-nikah/04_groom_portrait.jpg';
+  const storyImage = str(values.storyImage) || '/templates/noor-e-nikah/01_bride_and_groom_hero.jpg';
   const glbModelUrl = str(values.glbModelUrl);
   const splineSceneUrl = str(values.splineSceneUrl);
+  const musicUrl = str(values.musicUrl);
+  const musicStyle: WeddingMusicStyle = str(values.musicStyle) === 'sufi-strings' ? 'sufi-strings' : 'piano-harp';
 
   const milestones = listOf(values.milestones);
   const events = listOf(values.events);
@@ -243,6 +247,7 @@ export function EternalVowsSite({
 
   const handleOpenEnvelope = () => {
     setOpened(true);
+    setMusicSignal((n) => n + 1);
     if (openingStorageKey && typeof sessionStorage !== 'undefined') {
       sessionStorage.setItem(openingStorageKey, '1');
     }
@@ -262,6 +267,14 @@ export function EternalVowsSite({
   const inner = (
     <div ref={rootRef} className="ev-root min-h-screen" style={vars}>
       <ParticlesLayer calm={calm} />
+      {!embedded && (
+        <WeddingMusicPlayer
+          musicUrl={musicUrl}
+          style={musicStyle}
+          autoStartSignal={musicSignal}
+          accentColor={theme.accent || '#E5A9B4'}
+        />
+      )}
 
       <AnimatePresence>
         {!opened && (

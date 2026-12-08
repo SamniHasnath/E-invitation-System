@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion } from 'framer-motion';
 import { SiteContext, useReduced } from '../SiteContext';
 import { isScript, longDate, resolveTheme, str } from '../theme';
+import { WeddingMusicPlayer } from '../shared/WeddingMusicPlayer';
 import type { RsvpInput, SitePayload } from '../types';
 import { useHeight } from './animations/hooks';
 import { SeasideContext } from './components/context';
@@ -128,6 +129,13 @@ export function SeasidePromiseSite({ payload, embedded = false, onRsvp, openingS
       </header>
 
       <main>
+        {!embedded && (
+          <WeddingMusicPlayer
+            musicUrl={str(values.musicUrl)}
+            style="piano-harp"
+            accentColor={theme.accent}
+          />
+        )}
         {payload.sections.map((s) => {
           if (s.type === 'HERO') return <Hero key={s.id} section={s} height={embedded ? frameHeight : null} onScrollTo={scrollToType} />;
           const Section = SECTIONS[s.type];
