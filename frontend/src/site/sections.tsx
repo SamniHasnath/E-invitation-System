@@ -83,6 +83,7 @@ export function HeroSection({ section }: SectionProps) {
   const rsvpId = payload.sections.find((s) => s.type === 'RSVP')?.id;
   const detailsId = payload.sections.find((s) => s.type === 'EVENT_DETAILS')?.id;
   const premiumCorporate = theme.preset === 'corporate-elegance';
+  const decorTheme = theme.preset === 'noor-e-nikah' ? { ...theme, decoration: 'florals' as const } : theme;
   const categoryLabel = premiumCorporate ? str(section.config?.categoryLabel) : '';
   const calm = useCalm();
   const { ref: heroRef, bgY, fgY, fade } = useHeroParallax();
@@ -92,6 +93,7 @@ export function HeroSection({ section }: SectionProps) {
       {categoryLabel && <span className="ce-category-badge">{interpolate(categoryLabel, values)}</span>}
       {logo && <img src={logo} alt="" className="mx-auto mb-6 h-14 w-auto object-contain" />}
       {guest && <p className="mb-3 text-sm italic opacity-80">Dear {guest}, you are invited</p>}
+      {theme.preset === 'noor-e-nikah' && <p className="mb-4 text-xs tracking-wide" style={{ color: inverse ? 'rgb(255 255 255 / .84)' : theme.primary }}>Sample artwork is AI-generated concept imagery. Replace it with your own photos before publishing.</p>}
       {subtitle && <p className="s-eyebrow mb-5" style={inverse ? { color: '#fff' } : undefined}>{subtitle}</p>}
       <h1 className={`s-heading text-[calc(2.9rem*var(--s-heading-scale))] @md:text-[calc(3.6rem*var(--s-heading-scale))] @3xl:text-[calc(5rem*var(--s-heading-scale))] ${theme.preset === 'luxury' || theme.preset === 'gala' ? 's-shimmer-text' : ''}`} style={inverse ? { color: '#fff' } : undefined}>
         <Names text={title} />
@@ -112,7 +114,7 @@ export function HeroSection({ section }: SectionProps) {
   const photo = (shape: 'arch' | 'circle' | 'rect') =>
     cover ? (
       <Tilt className="mx-auto w-full max-w-[340px]">
-        <img src={cover} alt="" className="h-full w-full object-cover" style={{ aspectRatio: shape === 'circle' ? '1' : '4 / 5', borderRadius: shape === 'arch' ? '999px 999px var(--s-radius) var(--s-radius)' : shape === 'circle' ? '50%' : 'var(--s-radius)', border: `6px solid ${theme.surface}`, boxShadow: `0 30px 60px -30px ${alpha(theme.primary, 0.6)}` }} />
+        <img src={cover} alt={theme.preset === 'noor-e-nikah' ? 'AI-generated wedding couple concept; replace with your own photo' : ''} className="h-full w-full object-cover" style={{ aspectRatio: shape === 'circle' ? '1' : '4 / 5', borderRadius: shape === 'arch' ? '999px 999px var(--s-radius) var(--s-radius)' : shape === 'circle' ? '50%' : 'var(--s-radius)', border: `6px solid ${theme.surface}`, boxShadow: `0 30px 60px -30px ${alpha(theme.primary, 0.6)}` }} />
       </Tilt>
     ) : null;
 
@@ -122,7 +124,7 @@ export function HeroSection({ section }: SectionProps) {
         <motion.div className="absolute -inset-y-[15%] inset-x-0" style={{ y: bgY, ...(cover ? { backgroundImage: `url(${cover})`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: `radial-gradient(120% 90% at 20% 10%, ${alpha(theme.accent, 0.55)}, transparent 60%), radial-gradient(100% 80% at 90% 90%, ${alpha(theme.primary, 0.9)}, ${theme.primary})` }) }} />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.55))' }} />
         {premiumCorporate && <CorporateStage calm={calm} />}
-        <div className="s-layer-back absolute inset-0"><Particles theme={theme} /><HeroDecor theme={theme} /></div>
+        <div className="s-layer-back absolute inset-0"><Particles theme={theme} /><HeroDecor theme={decorTheme} /></div>
         <motion.div className="relative z-10" style={{ y: fgY, opacity: fade }}>
           <div className="s-layer-front"><Reveal kind="zoom" className="py-24">{text(true)}</Reveal></div>
         </motion.div>
@@ -133,7 +135,7 @@ export function HeroSection({ section }: SectionProps) {
   if (layout === 'split') {
     return (
       <AuraSpotlight sectionRef={heroRef} id={`s-${section.id}`} className="relative overflow-hidden s-bg-base">
-        <motion.div className="absolute inset-0" style={{ y: bgY }}><div className="s-layer-back absolute inset-0"><HeroDecor theme={theme} /></div></motion.div>
+        <motion.div className="absolute inset-0" style={{ y: bgY }}><div className="s-layer-back absolute inset-0"><HeroDecor theme={decorTheme} /></div></motion.div>
         <div className="relative mx-auto grid min-h-[88vh] max-w-6xl items-center gap-10 px-6 py-20 @3xl:grid-cols-2 @3xl:px-10">
           <Reveal kind="slide" className="text-center @3xl:text-left [&_.flex]:@3xl:items-start"><div className="s-layer-front">{text()}</div></Reveal>
           <Reveal kind="zoom">
@@ -159,7 +161,7 @@ export function HeroSection({ section }: SectionProps) {
         <Reveal kind="zoom" className="relative z-10 w-full max-w-2xl">
           <Tilt max={9}>
             <div className="relative px-8 py-16 text-center @md:px-14 @md:py-20" style={{ background: theme.surface, borderRadius: 'var(--s-radius)', boxShadow: `0 40px 80px -40px ${alpha(theme.primary, 0.6)}` }}>
-              <HeroDecor theme={{ ...theme, decoration: 'gold-frame' }} />
+              <HeroDecor theme={theme.preset === 'noor-e-nikah' ? decorTheme : { ...theme, decoration: 'gold-frame' }} />
               {cover && <img src={cover} alt="" className="s-pop mx-auto mb-8 h-36 w-36 rounded-full object-cover" style={{ border: `3px solid ${theme.accent}` }} />}
               <div className="s-pop-sm">{text()}</div>
             </div>
@@ -173,7 +175,7 @@ export function HeroSection({ section }: SectionProps) {
   return (
     <AuraSpotlight sectionRef={heroRef} id={`s-${section.id}`} className="relative flex min-h-[92vh] items-center justify-center overflow-hidden px-6 py-20 text-center s-bg-base">
       <div className="s-layer-back absolute inset-0"><Particles theme={theme} /></div>
-      <motion.div className="absolute inset-0" style={{ y: bgY }}><div className="s-layer-back absolute inset-0"><HeroDecor theme={theme} /></div></motion.div>
+      <motion.div className="absolute inset-0" style={{ y: bgY }}><div className="s-layer-back absolute inset-0"><HeroDecor theme={decorTheme} /></div></motion.div>
       <motion.div className="s-layer-front relative z-10 w-full max-w-3xl" style={{ y: fgY, opacity: fade }}>
         {layout === 'arch' ? (
           <Reveal kind="zoom" className="mb-10">
@@ -248,12 +250,14 @@ export function CountdownSection(props: SectionProps) {
 export function IntroSection(props: SectionProps) {
   const { values, theme } = useSite();
   const text = str(values.message) || interpolate(props.section.body, values);
+  const invocationLine = theme.preset === 'noor-e-nikah' ? str(values.bismillahLine) : '';
   const company = theme.preset === 'corporate-elegance' ? str(values.companyIntroduction) : '';
   const objectives = theme.preset === 'corporate-elegance' ? str(values.objectives) : '';
   const highlights = theme.preset === 'corporate-elegance' ? list(values.highlights) : [];
   if (!text && !company && !objectives && !highlights.length) return null;
   return (
     <Shell {...props}>
+      {invocationLine && <p dir="auto" className="s-eyebrow mb-5 text-center normal-case tracking-normal" style={{ unicodeBidi: 'plaintext' }}>{invocationLine}</p>}
       {company && <p className="s-eyebrow mb-5">{str(values.companyName)}</p>}
       {text && <Reveal kind={(props.section.style?.animation as string) || 'fade'}>
         <p className="mx-auto max-w-2xl whitespace-pre-line text-lg leading-relaxed @md:text-xl" style={{ fontFamily: 'var(--s-heading)', color: 'var(--s-text)' }}>{text}</p>
@@ -268,11 +272,12 @@ export function IntroSection(props: SectionProps) {
 }
 
 export function StorySection(props: SectionProps) {
-  const { values } = useSite();
+  const { values, theme } = useSite();
   const text = str(values.story) || interpolate(props.section.body, values);
   const img = assetUrl(str(values.storyImage) || null);
+  const milestones = theme.preset === 'noor-e-nikah' ? list(values.storyMilestones) : [];
   const canAdd = useCanAdd('storyImage');
-  if (!text && !img) return null;
+  if (!text && !img && !milestones.length) return null;
   const frame = img || canAdd;
   return (
     <Shell {...props}>
@@ -280,7 +285,7 @@ export function StorySection(props: SectionProps) {
         {img && (
           <Reveal kind="slide">
             <Tilt className="mx-auto max-w-sm">
-              <img src={img} alt="" className="aspect-[4/5] w-full object-cover" style={{ borderRadius: 'var(--s-radius)', boxShadow: '0 30px 60px -30px rgb(0 0 0 / 0.45)' }} />
+        <img src={img} alt={theme.preset === 'noor-e-nikah' ? 'AI-generated concept portrait; replace with your own wedding photo' : ''} className="aspect-[4/5] w-full object-cover" style={{ borderRadius: 'var(--s-radius)', boxShadow: '0 30px 60px -30px rgb(0 0 0 / 0.45)' }} />
             </Tilt>
           </Reveal>
         )}
@@ -289,6 +294,7 @@ export function StorySection(props: SectionProps) {
           <p className="s-body whitespace-pre-line first-letter:float-left first-letter:mr-2 first-letter:text-5xl first-letter:leading-none first-letter:text-[color:var(--s-accent)]" style={{ fontSize: '1.08rem' }}>{text}</p>
         </Reveal>
       </div>
+      {milestones.length > 0 && <ol className="noor-story mt-10 grid gap-4 text-left @2xl:grid-cols-3">{milestones.map((item, i) => <Reveal as="li" key={`${item.title}-${i}`} delay={i * 0.06} className="s-card h-full p-5 @md:p-6"><span className="s-eyebrow">{item.time || `CHAPTER 0${i + 1}`}</span>{item.title && <p className="s-heading mt-2 text-xl">{item.title}</p>}{item.description && <p className="s-muted mt-2 text-sm leading-relaxed">{item.description}</p>}</Reveal>)}</ol>}
     </Shell>
   );
 }
@@ -347,7 +353,7 @@ export function GallerySection(props: SectionProps) {
           <Reveal key={src + i} kind="zoom" delay={(i % 6) * 0.06} className="mb-3 break-inside-avoid @2xl:mb-4">
             <Tilt max={12} idle={false} tap={false}>
               <button type="button" onClick={() => setOpen(i)} className="block w-full overflow-hidden" style={{ borderRadius: 'var(--s-radius)' }} aria-label={`Open photo ${i + 1}`}>
-                <img src={src} alt="" loading="lazy" className="w-full transition-transform duration-700 hover:scale-105" />
+                <img src={src} alt={theme.preset === 'noor-e-nikah' ? `AI-generated wedding concept image ${i + 1}; replace before publishing` : ''} loading="lazy" className="w-full transition-transform duration-700 hover:scale-105" />
               </button>
             </Tilt>
           </Reveal>
@@ -518,7 +524,7 @@ export function LocationSection(props: SectionProps) {
               <p className="s-heading s-pop-sm text-2xl">{venue}</p>
               {address && <p className="s-muted mt-2 whitespace-pre-line">{address}</p>}
               {parking && <p className="s-muted mt-4 border-t pt-4 text-sm" style={{ borderColor: 'var(--s-line)' }}><strong className="s-eyebrow mr-2 text-[0.62rem]">PARKING</strong>{parking}</p>}
-              {venueImage && <img src={venueImage} alt={`Venue: ${venue}`} loading="lazy" className="mt-5 max-h-44 w-full rounded-xl object-cover" />}
+              {venueImage && <img src={venueImage} alt={theme.preset === 'noor-e-nikah' ? 'AI-generated venue concept; replace with your actual venue photo' : `Venue: ${venue}`} loading="lazy" className="mt-5 max-h-44 w-full rounded-xl object-cover" />}
               {!venueImage && theme.preset === 'corporate-elegance' && canAddVenueImage && <EmptyPhotoFrame field="venueImage" label="Add venue photo" className="mt-5 aspect-[16/7] rounded-xl" />}
               <div className="s-pop-sm mt-6 flex flex-wrap gap-3">
                 <a className="s-btn" href={mapUrl || mapsSearchUrl(query)} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>

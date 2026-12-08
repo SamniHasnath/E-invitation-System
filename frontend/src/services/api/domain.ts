@@ -220,4 +220,4 @@ export const publicApi = {
 export type { Activity };
 
 /** Uploaded files are served by the API under /uploads (local driver) or are absolute (Cloudinary). */
-export const assetUrl = (path?: string | null) => (!path ? undefined : /^https?:\/\//.test(path) ? path : `${import.meta.env.VITE_API_URL ?? ''}${path}`);
+export const assetUrl = (path?: string | null) => (!path ? undefined : /^https?:\/\//.test(path) || path.startsWith('/templates/') ? path : `${import.meta.env.VITE_API_URL ?? ''}${path}`);
