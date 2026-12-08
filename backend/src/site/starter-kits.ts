@@ -455,6 +455,86 @@ const NIKAH: StarterKit = {
   },
 };
 
+// ============================================== Noor-e-Nikah (photo-led template)
+// Keeps the starter-pack imagery replaceable through the existing photo fields.
+// Religious wording is neutral and editable; no scripture is prefilled.
+const NOOR_E_NIKAH: StarterKit = {
+  fields: [
+    f('brideName', 'Bride’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Hana', validation: { maxLength: 40 } }),
+    f('groomName', 'Groom’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Zayd', validation: { maxLength: 40 } }),
+    f('hostNames', 'Families hosting', 'TEXT', 'Couple', { placeholder: 'Together with their families' }),
+    f('brideParents', 'Bride’s family', 'TEXT', 'Couple', { placeholder: 'The family of the bride', validation: { maxLength: 150 } }),
+    f('groomParents', 'Groom’s family', 'TEXT', 'Couple', { placeholder: 'The family of the groom', validation: { maxLength: 150 } }),
+    f('message', 'Invitation message', 'TEXTAREA', 'Invitation', { defaultValue: 'With gratitude to Allah and with our families by our side, we warmly invite you to join us for our Nikah and Walima. Your presence and good wishes mean a great deal to us.', validation: { maxLength: 700 } }),
+    f('bismillahLine', 'Optional Bismillah or verified line', 'TEXT', 'Invitation', { helpText: 'Optional and blank by default. Enter only wording you have verified.' }),
+    f('story', 'A note about the couple', 'TEXTAREA', 'Invitation', { defaultValue: 'With the blessing of our families, we are looking forward to beginning this new chapter together. We would be honoured to celebrate the occasion with the people who have supported us along the way.', validation: { maxLength: 1200 } }),
+    f('storyMilestones', 'Our story timeline', 'LIST', 'Our story', { helpText: 'Each milestone can have a date or short time label, title and description.', validation: { max: 8 } }),
+    f('storyImage', 'Couple or portrait photo', 'IMAGE', 'Photos', { helpText: 'Starter portrait is AI concept art. Replace it with your own photo.' }),
+    f('eventDate', 'Nikah date & time', 'DATETIME', 'When & where', { isRequired: true }),
+    f('endDate', 'Nikah end time', 'DATETIME', 'When & where'),
+    f('venue', 'Nikah venue', 'TEXT', 'When & where', { isRequired: true, placeholder: 'Masjid or ceremony venue' }),
+    f('venueAddress', 'Venue address', 'TEXTAREA', 'When & where'),
+    f('mapUrl', 'Map link', 'URL', 'When & where', { helpText: 'Paste a Google Maps share link' }),
+    f('rsvpDeadline', 'RSVP deadline', 'DATETIME', 'RSVP'),
+    f('schedule', 'Celebration programme', 'LIST', 'Programme', { helpText: 'Add each event with a time, title, venue in subtitle and details. Includes Mehndi, Nikah and Walima examples.', validation: { max: 8 } }),
+    f('coverImage', 'Main couple photo', 'IMAGE', 'Photos', { helpText: 'Shown in the invitation hero. Replace the AI-generated concept image before publishing.' }),
+    f('venueImage', 'Venue photo', 'IMAGE', 'Photos', { helpText: 'Shown with the venue and directions. Replace the AI concept image with your venue photo.' }),
+    f('gallery', 'Wedding photo gallery', 'GALLERY', 'Photos', { validation: { max: 24 }, helpText: 'Starter gallery images are generated concepts and can all be replaced or removed.' }),
+    f('dressCode', 'Dress code', 'TEXT', 'Guest information', { placeholder: 'Modest formal attire' }),
+    f('dressCodeNote', 'Dress code note', 'TEXTAREA', 'Guest information', { validation: { maxLength: 400 } }),
+    f('etiquette', 'Guest and photography notes', 'TEXTAREA', 'Guest information', { validation: { maxLength: 600 } }),
+    f('faqs', 'Guest questions', 'LIST', 'Guest information', { helpText: 'Each item: question as title and answer as description.', validation: { max: 12 } }),
+    ...CONTACT,
+  ],
+  sections: [
+    sec('OPENING', { title: '{{brideName}} & {{groomName}}', subtitle: 'A wedding invitation' }),
+    sec('HERO', { title: '{{brideName}} & {{groomName}}', subtitle: 'Together with their families' }),
+    sec('INTRO', { title: 'With our families', subtitle: 'A warm invitation' }),
+    sec('COUNTDOWN', { title: 'Until we celebrate together' }),
+    sec('STORY', { title: 'Our story' }),
+    sec('EVENT_DETAILS', { title: 'The Nikah' }),
+    sec('SCHEDULE', { title: 'Wedding celebrations' }),
+    sec('GALLERY', { title: 'A few keepsakes', customerCanHide: true }),
+    sec('LOCATION', { title: 'Venue & directions', config: { showMap: true } }),
+    sec('DRESS_CODE', { title: 'A few helpful notes', customerCanHide: true }),
+    sec('RSVP', { title: 'Kindly reply', subtitle: 'Please let us know if you can join us' }),
+    sec('FAQ', { title: 'Guest information', customerCanHide: true }),
+    sec('CONTACT', { title: 'Questions? Contact our family' }),
+    sec('FOOTER', { body: 'With warm wishes from our families.' }),
+  ],
+  sample: {
+    brideName: 'Hana', groomName: 'Zayd', hostNames: 'Together with their families',
+    brideParents: 'The family of Hana', groomParents: 'The family of Zayd',
+    title: 'Hana & Zayd’s Nikah',
+    message: 'With gratitude to Allah and with our families by our side, we warmly invite you to join us for our Nikah and Walima. Your presence and good wishes mean a great deal to us.',
+    story: 'With the blessing of our families, we are looking forward to beginning this new chapter together. We would be honoured to celebrate the occasion with the people who have supported us along the way.',
+    storyMilestones: [
+      { time: '2024 · Colombo', title: 'Our families meet', description: 'A first meeting that brought two families together.' },
+      { time: '2025 · With our families', title: 'A promise made', description: 'With the blessing of our parents, we began planning this celebration.' },
+      { time: '14 February 2027', title: 'Our Nikah', description: 'The day we begin our next chapter together.' },
+    ],
+    eventDate: '2027-02-14T04:30:00.000Z', endDate: '2027-02-14T06:00:00.000Z', rsvpDeadline: '2027-01-31T18:29:00.000Z',
+    venue: 'Crescent Hall at Cinnamon Lakeside', venueAddress: '115, Sir Chittampalam A. Gardiner Mawatha, Colombo 02', mapUrl: 'https://maps.google.com/?q=Cinnamon+Lakeside+Colombo',
+    coverImage: '/templates/noor-e-nikah/01_bride_and_groom_hero.jpg',
+    storyImage: '/templates/noor-e-nikah/03_bride_portrait.jpg',
+    venueImage: '/templates/noor-e-nikah/05_nikah_venue_stage.jpg',
+    gallery: ['/templates/noor-e-nikah/02_golden_invitation_envelope.jpg', '/templates/noor-e-nikah/04_groom_portrait.jpg', '/templates/noor-e-nikah/06_rings_roses_lantern_details.jpg'],
+    schedule: [
+      { time: 'Friday · 6:30 PM', title: 'Mehndi evening', subtitle: 'The bride’s family home · Dehiwala', description: 'An intimate family gathering with henna, refreshments and time together. Ladies only.' },
+      { time: 'Sunday · 10:00 AM', title: 'Nikah ceremony', subtitle: 'Crescent Hall · Colombo 02', description: 'Guests are kindly asked to be seated by 9:45 AM. Separate seating and prayer facilities are available.' },
+      { time: 'Sunday · 1:00 PM', title: 'Walima lunch', subtitle: 'Crescent Hall · Colombo 02', description: 'A family lunch following the ceremony. All food served at the venue is halal.' },
+    ],
+    dressCode: 'Modest formal attire', dressCodeNote: 'Jewel tones, soft neutrals and traditional attire are welcome.',
+    etiquette: 'Please keep phones on silent during the ceremony. Kindly ask before taking or sharing photographs, and respect the family’s photography preferences.',
+    faqs: [
+      { title: 'Are children welcome?', description: 'Yes. Please include children in your RSVP so the family can plan seating.' },
+      { title: 'Is parking available?', description: 'Guest parking is available at the venue. Please follow the event signs at the main entrance.' },
+      { title: 'Can I take photographs?', description: 'Please ask the family before taking or sharing photos, and follow any photography guidance at the venue.' },
+    ],
+    contactName: 'Hana & Zayd’s Families', contactPhone: '+94 77 555 0182', contactEmail: 'family@example.com',
+  },
+};
+
 // ===================================================== seaside promise (design: preset 'seaside-promise')
 
 /**
@@ -785,6 +865,7 @@ const BIRTHDAY_BASH: StarterKit = {
     f('songArtist', 'Artist', 'TEXT', 'Music', { validation: { maxLength: 80 } }),
     f('songUrl', 'Song link (MP3)', 'URL', 'Music', { helpText: 'A direct link to an .mp3 file. Leave empty to play a Happy Birthday tune.' }),
     f('wishes', 'Wishes wall', 'LIST', 'Wishes', { helpText: 'Each item: a name (title) and their wish (description). A guest’s own RSVP note shows on their personal invitation.', validation: { max: 24 } }),
+    f('rsvpDetails', 'Extra RSVP details', 'LIST', 'RSVP', { helpText: 'Add any extra notes guests should see while replying. Each item has a heading and a short detail.' }),
     f('giftInfo', 'Gift information', 'TEXTAREA', 'Extras', { validation: { maxLength: 500 } }),
     ...CONTACT,
   ],
@@ -815,6 +896,10 @@ const BIRTHDAY_BASH: StarterKit = {
       { time: '9:30 PM', title: 'Dance floor', description: 'DJ till late' },
     ],
     songTitle: 'Happy Birthday', songArtist: 'Everyone, together',
+    rsvpDetails: [
+      { title: 'Arrive by', description: '6:30 PM so we can start the surprise together.' },
+      { title: 'Bring along', description: 'Your dancing shoes and biggest birthday smile.' },
+    ],
     wishes: [
       { title: 'Nethmi', description: 'Happiest birthday, superstar! Can’t wait to dance with you.' },
       { title: 'Uncle Ravi', description: 'Twenty-one already! Wishing you every success and joy.' },
@@ -837,6 +922,10 @@ const THIRUMANAM: StarterKit = {
   fields: [
     f('brideName', 'Bride’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Priya', validation: { maxLength: 60 } }),
     f('groomName', 'Groom’s name', 'TEXT', 'Couple', { isRequired: true, placeholder: 'Karthik', validation: { maxLength: 60 } }),
+    f('brideProfession', 'Bride’s profession', 'TEXT', 'Couple', { placeholder: 'Architect', validation: { maxLength: 80 } }),
+    f('groomProfession', 'Groom’s profession', 'TEXT', 'Couple', { placeholder: 'Software engineer', validation: { maxLength: 80 } }),
+    f('bridePortrait', 'Bride portrait', 'IMAGE', 'Couple photos', { helpText: 'A separate portrait for the bride’s profile card.' }),
+    f('groomPortrait', 'Groom portrait', 'IMAGE', 'Couple photos', { helpText: 'A separate portrait for the groom’s profile card.' }),
     f('brideParents', 'Bride’s parents', 'TEXT', 'Families', { placeholder: 'Mr. & Mrs. Sivakumar', validation: { maxLength: 100 } }),
     f('groomParents', 'Groom’s parents', 'TEXT', 'Families', { placeholder: 'Mr. & Mrs. Rajendran', validation: { maxLength: 100 } }),
     f('tamilTitle', 'Tamil heading', 'TEXT', 'Invitation', { defaultValue: 'திருமண அழைப்பிதழ்', helpText: 'Shown above the names. Leave empty to hide.', validation: { maxLength: 60 } }),
@@ -861,7 +950,7 @@ const THIRUMANAM: StarterKit = {
     ...CONTACT,
   ],
   sections: [
-    sec('OPENING', { title: 'You are cordially invited to the wedding of', subtitle: 'Tap to open' }),
+    sec('OPENING', { title: 'Together with our families, we warmly welcome you', subtitle: 'Tap to enter the celebration' }),
     sec('HERO', { title: '{{brideName}} & {{groomName}}', config: { showDate: true } }),
     sec('INTRO', { title: '{{blessing}}' }),
     sec('EVENT_DETAILS', { title: 'Wedding events', subtitle: 'Subha Muhurtham' }),
@@ -872,7 +961,7 @@ const THIRUMANAM: StarterKit = {
     sec('FOOTER', { body: 'With love & blessings' }),
   ],
   sample: {
-    brideName: 'Priya', groomName: 'Karthik', brideParents: 'Mr. & Mrs. Sivakumar', groomParents: 'Mr. & Mrs. Rajendran',
+    brideName: 'Priya', groomName: 'Karthik', brideProfession: 'Architect', groomProfession: 'Software engineer', brideParents: 'Mr. & Mrs. Sivakumar', groomParents: 'Mr. & Mrs. Rajendran',
     tamilTitle: 'திருமண அழைப்பிதழ்', blessing: 'With the blessings of the Almighty',
     message: 'Together with their families, we joyfully invite you to the wedding celebration of',
     presenceNote: 'Your gracious presence and blessings are lovingly requested.',
@@ -936,6 +1025,8 @@ const ETERNAL_VOWS: StarterKit = {
     f('gallery', 'Anime & wedding gallery', 'GALLERY', 'Photos', { validation: { max: 24 }, helpText: 'Upload real photos and auto-convert them to anime art' }),
     f('glbModelUrl', 'Custom Blender GLB model URL (optional)', 'URL', '3D & Motion', { helpText: 'Optional https:// link to a custom .glb/.gltf Blender model' }),
     f('splineSceneUrl', 'Custom Spline scene URL (optional)', 'URL', '3D & Motion', { helpText: 'Optional https://my.spline.design/... embed URL' }),
+    f('musicStyle', 'Built-in wedding melody', 'SELECT', 'Music & Audio', { options: ['piano-harp', 'sufi-strings'], defaultValue: 'piano-harp', helpText: 'Built-in wedding music when no custom MP3 URL is set' }),
+    f('musicUrl', 'Custom wedding MP3 URL (optional)', 'URL', 'Music & Audio', { helpText: 'Paste an https:// .mp3 audio link, or leave blank to use the built-in wedding melody' }),
     f('faqs', 'Questions & answers', 'LIST', 'Extras', { helpText: 'Title: question. Description: answer.', validation: { max: 12 } }),
     f('closingMessage', 'Closing note', 'TEXTAREA', 'Extras', { defaultValue: 'Your presence is the greatest gift we could ever ask for. We cannot wait to celebrate with you.', validation: { maxLength: 400 } }),
     ...CONTACT,
@@ -957,6 +1048,17 @@ const ETERNAL_VOWS: StarterKit = {
   sample: {
     brideName: 'Aanya', groomName: 'Rohan', title: 'Aanya & Rohan’s Wedding', hostNames: 'Aanya & Rohan',
     brideParents: 'Mr. & Mrs. Vikram Perera', groomParents: 'Mr. & Mrs. Sanjay Fernando',
+    bridePortrait: '/templates/noor-e-nikah/03_bride_portrait.jpg',
+    groomPortrait: '/templates/noor-e-nikah/04_groom_portrait.jpg',
+    storyImage: '/templates/noor-e-nikah/01_bride_and_groom_hero.jpg',
+    coverImage: '/templates/noor-e-nikah/05_nikah_venue_stage.jpg',
+    gallery: [
+      '/templates/noor-e-nikah/01_bride_and_groom_hero.jpg',
+      '/templates/noor-e-nikah/02_golden_invitation_envelope.jpg',
+      '/templates/noor-e-nikah/05_nikah_venue_stage.jpg',
+      '/templates/noor-e-nikah/06_rings_roses_lantern_details.jpg',
+    ],
+    musicStyle: 'piano-harp',
     hashtag: '#AanyaAndRohan2027',
     story: 'What began as a rainy evening conversation over coffee and sketchbooks grew into five unforgettable years of shared adventures, midnight drives, and quiet Sunday mornings. Now, we step into our next chapter together.',
     milestones: [
@@ -989,6 +1091,7 @@ const ETERNAL_VOWS: StarterKit = {
 
 export const DESIGN_KITS: Record<string, StarterKit> = {
   nikah: NIKAH,
+  'noor-e-nikah': NOOR_E_NIKAH,
   'seaside-promise': SEASIDE_PROMISE,
   'muslim-engagement': MUSLIM_ENGAGEMENT,
   'nikkah-bloom': NIKKAH_BLOOM,
